@@ -137,6 +137,19 @@ button,input{font:inherit}button{border:1px solid var(--line);background:var(--p
 .deck-card img{display:block;max-width:100%;max-height:52vh;border-radius:4.5% / 3.2%;background:#2a2a2a}
 .deck-card img[hidden]{display:none}
 #deckModal{align-items:center}
+/* Janela de tradução sobre a pesquisa de cartas */
+#translationModal{z-index:15;align-items:center;padding:16px}
+.translation-dialog{width:min(100%,560px);max-height:88vh;overflow-y:auto;text-align:left}
+.translation-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.translation-head h2{font-size:17px;margin:0}
+.translation-section{background:#171717;border:1px solid #414141;border-radius:12px;padding:12px;margin:10px 0}
+.translation-section h3{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 7px}
+.translation-section p{margin:0;line-height:1.55;white-space:pre-line}
+.translation-note{font-size:12px;color:var(--muted);line-height:1.5;margin:10px 0}
+.deck-search-row{display:flex;align-items:stretch;gap:6px;margin:8px 0 2px}
+#deckSearch{flex:1;min-width:0}
+#translateBtn{flex:0 0 42px;width:42px;min-width:42px;height:auto;margin:0;padding:0;display:inline-flex;align-items:center;justify-content:center;font-size:19px;line-height:1}
+#translateBtn:disabled{opacity:.38;cursor:not-allowed}
 .dd{margin:6px 0 12px}
 .dd-toggle{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;background:#111720;border-radius:10px;min-height:46px}
 #deckToggleLabel{display:flex;align-items:baseline;gap:8px;min-width:0;flex-wrap:wrap}
@@ -179,13 +192,26 @@ button,input{font:inherit}button{border:1px solid var(--line);background:var(--p
     <img id="deckImg" alt="" draggable="false">
     <div class="hint" id="deckEmpty" hidden>Nenhuma carta encontrada.</div>
   </div>
-  <input id="deckSearch" type="search" placeholder="Pesquisar pelo nome da carta" autocomplete="off" aria-label="Pesquisar carta">
+  <div class="deck-search-row">
+    <input id="deckSearch" type="search" placeholder="Pesquisar pelo nome da carta" autocomplete="off" aria-label="Pesquisar carta">
+    <button class="ghost icon-btn" id="translateBtn" type="button" disabled aria-label="Traduzir carta selecionada" title="Traduzir carta selecionada">文</button>
+  </div>
   <div class="dd">
     <button type="button" class="dd-toggle" id="deckToggle" aria-haspopup="listbox" aria-expanded="false"><span id="deckToggleLabel"></span><span aria-hidden="true">▾</span></button>
     <ul class="dd-list" id="deckList" role="listbox" aria-label="Cartas do deck" hidden></ul>
   </div>
   <div class="hint" id="deckCount"></div>
 </div></div>
+<div class="modal" id="translationModal" role="dialog" aria-modal="true" aria-labelledby="translationTitle">
+  <div class="dialog translation-dialog">
+    <div class="translation-head"><h2 id="translationTitle">Tradução da carta</h2><button class="ghost icon-btn" id="closeTranslation" aria-label="Fechar tradução">✕</button></div>
+    <div class="translation-section"><h3>1. Tradução do nome</h3><p id="translatedName"></p></div>
+    <div class="translation-section"><h3>2. Texto da carta traduzido</h3><p id="translatedRules"></p></div>
+    <div class="translation-section"><h3>3. Como funciona</h3><p id="translatedHowTo"></p></div>
+    <p class="translation-note" id="translationNote"></p>
+    <div class="dialog-actions"><button class="primary" id="closeTranslationBottom">Fechar</button></div>
+  </div>
+</div>
 <div class="viewer" id="cardViewer" role="dialog" aria-label="Carta em tela cheia">
   <button class="viewer-close" aria-label="Fechar">✕</button>
   <img id="viewerImg" alt="Commander Spock" draggable="false">
@@ -947,6 +973,86 @@ let deckMatches = [];
 let deckIndex = 0;
 let currentDeckCard = null;
 
+// Traduções revisadas disponíveis no próprio aplicativo.
+// Cartas ainda não cadastradas exibem um aviso em vez de inventar um texto.
+const CARD_TRANSLATIONS = {
+  "Commander Spock": {
+    name: "Comandante Spock",
+    rules: "Novos mundos estranhos — Sempre que Commander Spock entrar no campo de batalha ou atacar, revele o card do topo do seu grimório. Você pode conjurar aquele card sem pagar seu custo de mana se o valor de mana daquela mágica for igual ou menor que a quantidade de terrenos com nomes diferentes que você controla. Se for um card de terreno, você pode colocá-lo no campo de batalha virado. Se aquele card ainda estiver no topo do seu grimório, compre um card.",
+    howTo: "A habilidade é ativada quando Spock entra no campo de batalha e toda vez que ele ataca. Revele o card do topo do grimório. Se for uma mágica, compare seu valor de mana com o número de terrenos de nomes diferentes que você controla: se o valor for igual ou menor, você pode conjurá-la gratuitamente naquele momento. Se revelar um terreno, pode colocá-lo no campo de batalha virado. Se não conjurar nem colocar o card no campo de batalha e ele continuar no topo do grimório, compre um card. Terrenos com o mesmo nome contam apenas uma vez.",
+    note: "Tradução explicativa baseada no texto Oracle. A habilidade resolve imediatamente; você não pode guardar a mágica revelada para conjurá-la mais tarde."
+  },
+  "Amanda Grayson, Logic's Link": {
+    name: "Amanda Grayson, Elo da Lógica",
+    rules: "Afinidade por Vulcanos (Esta mágica custa {1} a menos para ser conjurada para cada Vulcano que você controla.)\nAterrissagem — Sempre que um terreno entrar no campo de batalha sob seu controle, coloque dois marcadores +1/+1 em uma criatura alvo que você controla.",
+    howTo: "Cada Vulcano que você controla reduz em um mana genérico o custo para conjurar Amanda. Depois, sempre que um terreno entrar sob seu controle, escolha uma criatura sua como alvo e coloque nela dois marcadores +1/+1. A habilidade de aterrissagem também é ativada quando terrenos entram durante o turno de outro jogador, desde que você os controle.",
+    note: "A redução de custo considera os Vulcanos que você controla no momento em que conjura Amanda. A habilidade de aterrissagem não exige que o terreno entre desvirado."
+  },
+  "Ancient Greenwarden": {
+    name: "Guardião Verde Ancestral",
+    rules: "Alcance (Esta criatura pode bloquear criaturas com voar.)\nVocê pode jogar terrenos do seu cemitério.\nSe a entrada de um terreno fizer uma habilidade desencadeada de uma permanente que você controla ser desencadeada, aquela habilidade será desencadeada uma vez adicional.",
+    howTo: "Você pode jogar terrenos diretamente do seu cemitério, respeitando o limite normal de terrenos por turno. Além disso, quando um terreno entrar e isso ativar uma habilidade de uma permanente sua, essa habilidade será ativada duas vezes. Por exemplo, uma habilidade de aterrissagem que normalmente cria uma ficha ou coloca marcadores será resolvida duas vezes para aquela entrada de terreno.",
+    note: "O Guardião duplica habilidades desencadeadas pela entrada de terrenos; ele não duplica o próprio terreno nem permite jogar terrenos extras por si só."
+  },
+  "Augur of Autumn": {
+    name: "Augúrio do Outono",
+    rules: "Você pode olhar o card do topo do seu grimório a qualquer momento.\nVocê pode jogar terrenos do topo do seu grimório.\nCovil — Enquanto você controlar três ou mais criaturas com poderes diferentes, você pode conjurar mágicas de criatura do topo do seu grimório.",
+    howTo: "Com Augur em campo, você pode consultar o topo do grimório sempre que quiser. Se o card do topo for um terreno, pode jogá-lo dali, respeitando o limite de terrenos do turno. Se você controlar pelo menos três criaturas cujos valores de poder sejam diferentes entre si, também poderá conjurar criaturas do topo do grimório. Por exemplo, criaturas com poder 1, 2 e 3 ativam Covil; duas criaturas com poder 2 não contam como poderes diferentes.",
+    note: "A condição de Covil verifica os poderes atuais das criaturas que você controla. A habilidade não permite conjurar outros tipos de mágica do topo do grimório."
+  },
+  "Captain Kirk, Boldly Going": {
+    name: "Capitão Kirk, Ousando Ir Além",
+    rules: "Vigilância.\nAs criaturas Nave que você controla recebem +3/+3.\nSempre que Captain Kirk entrar no campo de batalha ou atacar, procure em seu grimório e/ou cemitério um card de terreno básico ou um card chamado Starship Enterprise, revele-o e coloque-o em sua mão. Se procurar em seu grimório dessa maneira, embaralhe.",
+    howTo: "Vigilância permite que Kirk ataque sem virar. Todas as suas criaturas do tipo Nave recebem +3/+3 enquanto Kirk estiver em campo. Quando ele entra ou ataca, você pode buscar um terreno básico ou Starship Enterprise no grimório, no cemitério ou em ambos; revele o card encontrado e coloque-o na mão. Se vasculhar o grimório, embaralhe depois.",
+    note: "A busca pode encontrar um terreno básico ou Starship Enterprise. O bônus +3/+3 se aplica às criaturas Nave que você controla, não a todos os artefatos."
+  },
+  "Chief Kyle, Transporter Tech": {
+    name: "Chefe Kyle, Técnico de Transporte",
+    rules: "Aterrissagem — Sempre que um terreno entrar no campo de batalha sob seu controle, você pode exilar até uma outra criatura alvo que você controla. Devolva aquele card ao campo de batalha sob o controle de seu dono no início da próxima etapa final.",
+    howTo: "Toda vez que um terreno entrar sob seu controle, você pode escolher outra criatura sua e exilá-la temporariamente. No início da próxima etapa final, ela retorna ao campo de batalha sob o controle de seu dono. Isso pode reutilizar habilidades que acontecem quando uma criatura entra no campo de batalha, como comprar cards, criar fichas ou ganhar vida.",
+    note: "Kyle pode escolher até uma criatura; a habilidade não é obrigatória. A criatura retorna no início da próxima etapa final, não imediatamente."
+  },
+  "Chief Montgomery Scott": {
+    name: "Chefe Montgomery Scott",
+    rules: "Novos mundos estranhos — {6}, {T}: Você pode colocar no campo de batalha um card de criatura ou de Nave da sua mão. Ele entra com X marcadores +1/+1 adicionais se for uma criatura, ou X marcadores de carga adicionais se for uma Nave, sendo X o número de terrenos com nomes diferentes que você controla.",
+    howTo: "Pague seis manas e vire Scott para colocar diretamente no campo de batalha uma criatura ou Nave da sua mão. Conte os terrenos com nomes diferentes que você controla. A criatura entra com essa quantidade de marcadores +1/+1; se for uma Nave, entra com essa quantidade de marcadores de carga. Por exemplo, com cinco nomes diferentes de terrenos, ela entra com cinco marcadores do tipo correspondente.",
+    note: "A habilidade não conjura o card: ela o coloca diretamente no campo de batalha. Terrenos repetidos pelo nome contam apenas uma vez."
+  },
+  "Christine Chapel, Combat Medic": {
+    name: "Christine Chapel, Médica de Combate",
+    rules: "Novos mundos estranhos — Quando Christine Chapel entrar no campo de batalha, você ganha uma quantidade de pontos de vida igual ao número de terrenos com nomes diferentes que você controla.\nSempre que você ganhar pontos de vida, coloque dois marcadores +1/+1 em Christine Chapel.",
+    howTo: "Quando Chapel entra, conte seus terrenos com nomes diferentes e ganhe essa quantidade de vida. Depois, sempre que você ganhar vida por qualquer motivo, a segunda habilidade é ativada e coloca dois marcadores +1/+1 nela. Se a entrada dela fizer você ganhar vida, essa própria vida já ativa a habilidade de colocar os dois marcadores.",
+    note: "A segunda habilidade é ativada uma vez por cada evento de ganho de vida, independentemente de quantos pontos você ganhar naquele evento."
+  },
+  "Cold-Blooded Crew": {
+    name: "Tripulação de Sangue-Frio",
+    rules: "Quando esta criatura entrar no campo de batalha, coloque dois marcadores +1/+1 em uma criatura alvo.\nEsta criatura não pode ser bloqueada por criaturas com poder igual ou inferior a 2.\nCiclar terreno básico {2} ({2}, descarte este card: procure em seu grimório um card de terreno básico, revele-o, coloque-o em sua mão e depois embaralhe.)",
+    howTo: "Ao entrar, escolha uma criatura como alvo para receber dois marcadores +1/+1; pode ser a própria Tripulação. Ela só pode ser bloqueada por criaturas com poder 3 ou maior. Se você precisar de um terreno, pode pagar {2} e descartar esta carta para buscar um terreno básico no grimório e colocá-lo na mão.",
+    note: "Ciclar terreno básico é uma habilidade ativada que pode ser usada da mão. A busca coloca o terreno na mão, não no campo de batalha."
+  },
+  "Colossal Clone Master": {
+    name: "Mestre dos Clones Colossais",
+    rules: "Novos mundos estranhos — Você pode fazer esta criatura entrar no campo de batalha como uma cópia de qualquer criatura no campo de batalha, exceto que ela não é lendária e tem “O poder e a resistência desta criatura são iguais ao número de terrenos com nomes diferentes que você controla”.",
+    howTo: "Quando o Mestre dos Clones Colossais entrar, você pode escolher qualquer criatura que já esteja no campo de batalha para copiar. Ele copia as características e habilidades copiáveis daquela criatura, mas deixa de ser lendário e recebe uma habilidade que define seu poder e resistência como o número de terrenos com nomes diferentes que você controla. Assim, pode copiar uma criatura com habilidades muito úteis e ainda ter o tamanho determinado pela sua base de terrenos distintos.",
+    note: "A cópia não copia marcadores, Auras, Equipamentos nem alterações temporárias da criatura original. Se copiar uma criatura lendária, o Mestre não será lendário."
+  }
+};
+
+function openTranslation() {
+  if (!currentDeckCard) return;
+  const translation = CARD_TRANSLATIONS[currentDeckCard.name];
+  $("#translationTitle").textContent = currentDeckCard.name;
+  $("#translatedName").textContent = translation?.name || "Tradução ainda não cadastrada";
+  $("#translatedRules").textContent = translation?.rules || "O texto traduzido desta carta ainda não foi incluído no aplicativo.";
+  $("#translatedHowTo").textContent = translation?.howTo || "A explicação de funcionamento desta carta ainda não foi incluída.";
+  $("#translationNote").textContent = translation?.note || "Esta carta ainda precisa ter sua tradução e explicação cadastradas. Nenhum texto de regra foi presumido.";
+  $("#translationModal").classList.add("open");
+}
+
+function closeTranslation() {
+  $("#translationModal").classList.remove("open");
+}
+
 // Ignora maiúsculas e acentos ao pesquisar.
 const foldText = text => String(text).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
@@ -958,6 +1064,7 @@ function showDeckCard(card) {
   currentDeckCard = card || null;
   $("#deckEmpty").hidden = Boolean(card);
   image.hidden = !card;
+  $("#translateBtn").disabled = !card;
   if (!card) return;
   image.dataset.fallback = "";
   image.alt = card.name;
@@ -1025,6 +1132,14 @@ $("#deckImg").addEventListener("error", event => {
   image.src = `https://api.scryfall.com/cards/named?fuzzy=${encodeURIComponent(currentDeckCard.searchName)}&format=image&version=normal`;
 });
 
+// Abre/fecha a janela de tradução sobre a pesquisa de cartas.
+$("#translateBtn").addEventListener("click", openTranslation);
+$("#closeTranslation").addEventListener("click", closeTranslation);
+$("#closeTranslationBottom").addEventListener("click", closeTranslation);
+$("#translationModal").addEventListener("click", event => {
+  if (event.target.id === "translationModal") closeTranslation();
+});
+
 // Visualização da carta em tela cheia (lupa).
 function openCardViewer() {
   $("#viewerImg").src = CARD_FRONT.replace("version=normal", "version=large");
@@ -1036,6 +1151,10 @@ function closeCardViewer() {
 $("#cardViewer").addEventListener("click", closeCardViewer);
 document.addEventListener("keydown", event => {
   if (event.key === "Escape") {
+    if ($("#translationModal").classList.contains("open")) {
+      closeTranslation();
+      return;
+    }
     closeCardViewer();
     $("#deckModal").classList.remove("open");
   }
