@@ -129,13 +129,29 @@ button,input{font:inherit}button{border:1px solid var(--line);background:var(--p
 .viewer.open{display:flex}
 .viewer img{max-width:100%;max-height:100%;object-fit:contain;border-radius:4.5% / 3.2%;box-shadow:0 10px 40px #000}
 .viewer-close{position:absolute;top:calc(10px + env(safe-area-inset-top));right:12px;width:42px;border-radius:50%;padding:0}
+.icon-btn{min-width:40px;padding:6px 10px;display:inline-flex;align-items:center;justify-content:center;font-size:18px;line-height:1}
+.deck-dialog{max-height:94vh;overflow-y:auto}
+.deck-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.deck-head h2{margin:0;font-size:16px}
+.deck-card{display:flex;justify-content:center;align-items:center;min-height:120px;margin-bottom:6px}
+.deck-card img{display:block;max-width:100%;max-height:52vh;border-radius:4.5% / 3.2%;background:#2a2a2a}
+.deck-card img[hidden]{display:none}
+#deckModal{align-items:center}
+.dd{margin:6px 0 12px}
+.dd-toggle{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;background:#111720;border-radius:10px;min-height:46px}
+#deckToggleLabel{display:flex;align-items:baseline;gap:8px;min-width:0;flex-wrap:wrap}
+.dd-name{font-weight:700}
+.dd-type{font-size:11px;letter-spacing:.06em;text-transform:uppercase;opacity:.85;white-space:nowrap}
+.dd-list{list-style:none;margin:4px 0 0;padding:4px;max-height:34vh;overflow-y:auto;background:#111720;border:1px solid var(--line);border-radius:10px}
+.dd-list[hidden]{display:none}
+.dd-list li{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:9px 10px;border-radius:8px;cursor:pointer}
+.dd-list li[aria-selected="true"]{background:#ffffff18}
 </style>
 </head>
 <body>
-<header class="top"><div><div class="brand">COMMAND ZONE</div><div class="subtitle">Commander · Life & token tracker</div></div><div class="toolbar"><button class="ghost" id="resetBtn">↺ Reiniciar</button><button class="ghost" id="settingsBtn">⚙ Ajustes</button></div></header>
+<header class="top"><div><div class="brand">COMMAND ZONE</div><div class="subtitle">Commander · Life & token tracker</div></div><div class="toolbar"><button class="ghost icon-btn" id="deckBtn" aria-label="Pesquisar cartas do deck" title="Cartas do deck"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3l9 4.5-9 4.5-9-4.5z"/><path d="M3 12l9 4.5 9-4.5"/><path d="M3 16.5L12 21l9-4.5"/></svg></button><button class="ghost icon-btn" id="resetBtn" aria-label="Reiniciar" title="Reiniciar">↺</button><button class="ghost icon-btn" id="settingsBtn" aria-label="Ajustes" title="Ajustes">⚙</button></div></header>
 <div class="setup">
   <div class="player-radios" id="playerRadios" role="radiogroup" aria-label="Exibir jogador"></div>
-  <div class="hint">Nomes e cores em ⚙ Ajustes · vida inicial: 40</div>
 </div>
 <main class="players" id="players"></main>
 <div class="bottom">Os dados ficam salvos neste dispositivo. Dano de comandante é registrado por oponente.</div>
@@ -157,12 +173,132 @@ button,input{font:inherit}button{border:1px solid var(--line);background:var(--p
 <div id="themeList"></div>
 <div class="dialog-actions"><button class="primary" id="closeSettings">Fechar</button></div>
 </div></div>
+<div class="modal" id="deckModal"><div class="dialog deck-dialog">
+  <div class="deck-head"><h2>Landing Party · Commander Spock</h2><button class="ghost icon-btn" id="closeDeck" aria-label="Fechar">✕</button></div>
+  <div class="deck-card">
+    <img id="deckImg" alt="" draggable="false">
+    <div class="hint" id="deckEmpty" hidden>Nenhuma carta encontrada.</div>
+  </div>
+  <input id="deckSearch" type="search" placeholder="Pesquisar pelo nome da carta" autocomplete="off" aria-label="Pesquisar carta">
+  <div class="dd">
+    <button type="button" class="dd-toggle" id="deckToggle" aria-haspopup="listbox" aria-expanded="false"><span id="deckToggleLabel"></span><span aria-hidden="true">▾</span></button>
+    <ul class="dd-list" id="deckList" role="listbox" aria-label="Cartas do deck" hidden></ul>
+  </div>
+  <div class="hint" id="deckCount"></div>
+</div></div>
 <div class="viewer" id="cardViewer" role="dialog" aria-label="Carta em tela cheia">
   <button class="viewer-close" aria-label="Fechar">✕</button>
   <img id="viewerImg" alt="Commander Spock" draggable="false">
 </div>
 <div class="toast" id="toast"></div>
 <script>
+// ============================================================
+// CARTAS DO DECK LANDING PARTY
+// ============================================================
+// Tipos (em português) e cores de moldura de Magic: branco, azul, verde, dourado (multicolor),
+// cinza (incolor/artefato) e marrom (terreno).
+const DECK_TYPES = { C: "Criatura", LC: "Criatura lendária", I: "Instantâneo", S: "Feitiço", A: "Artefato", E: "Encantamento", L: "Terreno" };
+const DECK_COLORS = { W: "#f4efcf", U: "#5aa9ff", G: "#4fc77f", M: "#e6bd4a", X: "#b9c0c8", L: "#b88f5e" };
+
+// Formato: set|número|tipo|cor|nome[|nome para busca]. Terrenos básicos ficam de fora.
+const DECK_CARDS = [
+"trc|2|LC|M|Commander Spock",
+"trc|77|C|G|Amanda Grayson, Logic's Link",
+"trc|457|C|G|Ancient Greenwarden",
+"trc|458|C|G|Augur of Autumn",
+"trc|85|C|M|Captain Kirk, Boldly Going",
+"trc|87|C|M|Chief Kyle, Transporter Tech",
+"trc|88|C|M|Chief Montgomery Scott",
+"trc|78|C|G|Christine Chapel, Combat Medic",
+"trk|189|C|G|Cold-Blooded Crew",
+"trc|38|C|U|Colossal Clone Master",
+"trc|41|C|U|Fleet Captain Christopher Pike",
+"trc|43|C|U|Giant Space Amoeba",
+"trc|79|C|G|Janice Rand, Essential Aide",
+"trc|80|C|G|Lieutenant Hikaru Sulu",
+"trc|46|C|U|Lieutenant Nyota Uhura",
+"trc|466|C|G|Lotus Cobra",
+"trc|98|C|M|Lt. Arex, Ever-Adapting",
+"trc|26|C|W|M'Ress, Crew Coordinator",
+"trc|99|C|M|McCoy, Not a Bricklayer",
+"trc|101|C|M|Pavel Chekov, First Posting",
+"trc|117|C|X|Planet Killer",
+"trc|49|C|U|Sam Kirk, Xenoanthropologist",
+"trc|469|C|G|Satyr Wayfinder",
+"trc|470|C|G|Scute Swarm",
+"trc|428|C|W|Sun Titan",
+"trk|218|C|G|Syndicate Liquidators",
+"trc|106|C|M|T'Pring, Never Parted",
+"trc|112|C|X|The Guardian of Forever",
+"trc|471|C|G|Tireless Tracker",
+"trc|32|C|W|Tribble Cluster",
+"trc|459|I|G|Beast Within",
+"trc|434|I|U|Brainstorm",
+"trc|476|I|M|Growth Spiral",
+"trc|465|I|G|Heroic Intervention",
+"trc|25|I|W|Merciful Mandate",
+"trc|425|I|W|Path to Exile",
+"trc|442|I|U|Reality Shift",
+"trc|51|I|U|Temporal Tribulation",
+"trc|418|S|W|Austere Command",
+"trc|460|S|G|Cultivate",
+"trc|437|S|U|Echo of Eons",
+"trc|462|S|G|Farseek",
+"trc|464|S|G|Harmonize",
+"trc|467|S|G|Nature's Lore",
+"trc|440|S|U|Ponder",
+"trc|468|S|G|Rampant Growth",
+"trc|433|S|W|Wrath of God",
+"trc|485|A|X|Arcane Signet",
+"trc|111|A|X|Command Chair",
+"trc|114|A|X|Jefferies Tube",
+"trc|120|A|X|S.S. Botany Bay",
+"trc|28|A|W|Shuttlecraft Galileo",
+"trc|499|A|X|Sol Ring",
+"trc|121|A|X|Starfleet Communicator",
+"trc|122|A|X|Starship Enterprise",
+"trc|124|A|X|U.S.S. Defiant, Mirror Migrant",
+"trc|127|A|X|U.S.S. Farragut, Bold Explorer",
+"trc|10|E|W|Balance of Terror",
+"trc|461|E|G|Exploration",
+"trc|463|E|G|Guardian Project",
+"trc|515|L|L|Canopy Vista",
+"trc|521|L|L|Command Tower",
+"trk|281|L|L|Earth, Sector 001",
+"trc|527|L|L|Evolving Wilds",
+"trc|528|L|L|Exotic Orchard",
+"trc|529|L|L|Fabled Passage",
+"trc|532|L|L|Fortified Village",
+"trc|535|L|L|Glacial Fortress",
+"trc|537|L|L|Hinterland Harbor",
+"trc|538|L|L|Irrigated Farmland",
+"trc|541|L|L|Mosswort Bridge",
+"trc|542|L|L|Galactic Menagerie (Mutavault)|Mutavault",
+"trc|545|L|L|Path of Ancestry",
+"trc|547|L|L|Port Town",
+"trc|548|L|L|Prairie Stream",
+"trc|550|L|L|Rain-Slicked Copse",
+"trc|551|L|L|Reliquary Tower",
+"trk|293|L|L|Risa",
+"trc|553|L|L|Scattered Groves",
+"trc|555|L|L|Sea of Clouds",
+"trc|556|L|L|Seaside Citadel",
+"trc|130|L|L|Shore Leave Planet",
+"trc|561|L|L|Sodden Verdure",
+"trc|565|L|L|Sunpetal Grove",
+"trc|566|L|L|Temple of Enlightenment",
+"trc|568|L|L|Temple of Mystery",
+"trc|569|L|L|Temple of Plenty",
+"trc|570|L|L|Temple of the False God",
+"trc|571|L|L|Terramorphic Expanse",
+"trc|573|L|L|Tranquil Landscape",
+"trc|577|L|L|Vineglimmer Snarl",
+"trk|305|L|L|Vulcan"
+].map(line => {
+  const [set, number, type, color, name, searchName] = line.split("|");
+  return { set, number, type: DECK_TYPES[type], color: DECK_COLORS[color], name, searchName: searchName || name };
+}).sort((a, b) => a.name.localeCompare(b.name, "en"));
+
 // ============================================================
 // ESTADO DA PARTIDA E CONFIGURAÇÕES INICIAIS
 // ============================================================
@@ -804,6 +940,91 @@ $("#players").addEventListener("click", event => {
   });
 });
 
+// ============================================================
+// PESQUISA DE CARTAS DO DECK
+// ============================================================
+let deckMatches = [];
+let deckIndex = 0;
+let currentDeckCard = null;
+
+// Ignora maiúsculas e acentos ao pesquisar.
+const foldText = text => String(text).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+const deckImageUrl = card =>
+  `https://api.scryfall.com/cards/${card.set}/${card.number}?format=image&version=normal`;
+
+function showDeckCard(card) {
+  const image = $("#deckImg");
+  currentDeckCard = card || null;
+  $("#deckEmpty").hidden = Boolean(card);
+  image.hidden = !card;
+  if (!card) return;
+  image.dataset.fallback = "";
+  image.alt = card.name;
+  image.src = deckImageUrl(card);
+}
+
+// Desenha a lista e o botão do dropdown: nome + tipo, na cor do tipo da carta.
+function renderDeckDropdown() {
+  $("#deckList").innerHTML = deckMatches.map((card, index) => `
+    <li role="option" data-deck-index="${index}" aria-selected="${index === deckIndex}" style="color:${card.color}">
+      <span class="dd-name">${escapeHTML(card.name)}</span><span class="dd-type">${card.type}</span>
+    </li>`).join("");
+
+  const card = deckMatches[deckIndex];
+  $("#deckToggleLabel").innerHTML = card
+    ? `<span class="dd-name" style="color:${card.color}">${escapeHTML(card.name)}</span><span class="dd-type" style="color:${card.color}">${card.type}</span>`
+    : "Nenhuma carta";
+}
+
+function setDeckListOpen(open) {
+  $("#deckList").hidden = !open;
+  $("#deckToggle").setAttribute("aria-expanded", String(open));
+}
+
+function selectDeckCard(index) {
+  deckIndex = index;
+  renderDeckDropdown();
+  showDeckCard(deckMatches[index]);
+}
+
+// Filtra a lista a cada letra digitada e mostra a primeira carta encontrada.
+function filterDeck() {
+  const query = foldText($("#deckSearch").value.trim());
+  deckMatches = DECK_CARDS.filter(card => foldText(card.name).includes(query));
+  deckIndex = 0;
+  renderDeckDropdown();
+  $("#deckCount").textContent = `${deckMatches.length} de ${DECK_CARDS.length} cartas (sem terrenos básicos)`;
+  showDeckCard(deckMatches[0]);
+}
+
+$("#deckBtn").addEventListener("click", () => {
+  $("#deckModal").classList.add("open");
+  if (!currentDeckCard) filterDeck();
+});
+$("#closeDeck").addEventListener("click", () => $("#deckModal").classList.remove("open"));
+$("#deckModal").addEventListener("click", event => {
+  if (event.target.id === "deckModal") $("#deckModal").classList.remove("open");
+});
+$("#deckSearch").addEventListener("input", () => {
+  filterDeck();
+  setDeckListOpen(Boolean($("#deckSearch").value.trim()) && deckMatches.length > 1);
+});
+$("#deckToggle").addEventListener("click", () => setDeckListOpen($("#deckList").hidden && deckMatches.length > 0));
+$("#deckList").addEventListener("click", event => {
+  const item = event.target.closest("li[data-deck-index]");
+  if (!item) return;
+  selectDeckCard(Number(item.dataset.deckIndex));
+  setDeckListOpen(false);
+});
+// Se a impressão exata não carregar, tenta buscar a carta pelo nome.
+$("#deckImg").addEventListener("error", event => {
+  const image = event.target;
+  if (!currentDeckCard || image.dataset.fallback) return;
+  image.dataset.fallback = "1";
+  image.src = `https://api.scryfall.com/cards/named?fuzzy=${encodeURIComponent(currentDeckCard.searchName)}&format=image&version=normal`;
+});
+
 // Visualização da carta em tela cheia (lupa).
 function openCardViewer() {
   $("#viewerImg").src = CARD_FRONT.replace("version=normal", "version=large");
@@ -814,7 +1035,10 @@ function closeCardViewer() {
 }
 $("#cardViewer").addEventListener("click", closeCardViewer);
 document.addEventListener("keydown", event => {
-  if (event.key === "Escape") closeCardViewer();
+  if (event.key === "Escape") {
+    closeCardViewer();
+    $("#deckModal").classList.remove("open");
+  }
 });
 
 // Exílio e cemitério são exclusivos: marcar um desmarca o outro.
