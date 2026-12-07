@@ -9,9 +9,10 @@
 <style>
 :root{color-scheme:dark;--bg:#111;--panel:#202020;--panel2:#2b2b2b;--line:#484848;--text:#f3f3f3;--muted:#b8b8b8;--gold:#d6d6d6;--red:#ef7777;--green:#7bd5a5;--blue:#b8b8b8}
 *{scrollbar-color:#555 #1b1b1b}
-body{background:radial-gradient(ellipse at top,#292929 0,#111 58%)}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#292929 0,#111 58%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 12px calc(18px + env(safe-area-inset-bottom))}
-button,input{font:inherit}button{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;min-height:42px;padding:8px 12px;cursor:pointer;touch-action:manipulation}button:active{transform:scale(.97)}button.primary{background:var(--gold);color:#201a10;border-color:var(--gold);font-weight:800}button.ghost{background:transparent}button.danger{color:#ffaaaa;border-color:#78464b}.top{max-width:1000px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:14px 2px 18px;gap:10px}.brand{font-weight:900;letter-spacing:.13em;font-size:13px;color:var(--gold)}.subtitle{color:var(--muted);font-size:12px;margin-top:3px}.toolbar{display:flex;gap:7px}.toolbar button{min-height:38px;font-size:13px;padding:7px 10px}.setup{max-width:1000px;margin:0 auto 14px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.setup label{color:var(--muted);font-size:13px}.setup select{background:var(--panel2);color:var(--text);border:1px solid var(--line);padding:9px;border-radius:10px;margin-left:6px}.players{max-width:1000px;margin:auto}.player{background:linear-gradient(145deg,var(--player-bg,#292929),#1b1b1b);border:1px solid var(--player-border,#555);border-radius:18px;padding:12px;min-width:0;box-shadow:0 8px 24px #0003}.player-head{display:flex;align-items:center;justify-content:space-between;gap:6px}.name{font-weight:800;font-size:15px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.name[contenteditable=true]{outline:1px dashed var(--gold);border-radius:5px;padding:2px 4px}.life{display:flex;align-items:center;justify-content:space-between;gap:7px;margin:9px 0}.life button{width:44px;height:54px;font-size:25px;font-weight:500}.life-value{font-size:clamp(42px,10vw,62px);font-weight:850;letter-spacing:-.06em;font-variant-numeric:tabular-nums;line-height:1}.life-value.low{color:var(--red)}.minirow{display:flex;gap:6px;justify-content:center;margin-top:4px}.minirow button{min-height:31px;padding:3px 10px;font-size:12px;color:var(--muted)}.section{border-top:1px solid #ffffff12;margin-top:12px;padding-top:10px}.section-title{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);font-weight:800;margin-bottom:7px;display:flex;justify-content:space-between;align-items:center}.section-title button{min-height:27px;padding:2px 8px;font-size:11px}.counter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.counter{background:#171717;border:1px solid #414141;border-radius:11px;padding:7px 8px;min-width:0}.counter-top{display:flex;justify-content:space-between;gap:4px;align-items:center;font-size:12px;color:#dce2eb}.counter-num{font-size:23px;font-weight:800;font-variant-numeric:tabular-nums;text-align:center;margin:3px 0}.counter-actions{display:flex;justify-content:center;gap:6px}.counter-actions button{min-height:30px;min-width:35px;padding:2px 8px}.counter-actions .value{font-size:11px;color:var(--muted);min-width:38px}
+button,input{font:inherit}button{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;min-height:42px;padding:8px 12px;cursor:pointer;touch-action:manipulation}button:active{transform:scale(.97)}button.primary{background:var(--gold);color:#201a10;border-color:var(--gold);font-weight:800}button.ghost{background:transparent}button.danger{color:#ffaaaa;border-color:#78464b}.top{max-width:1000px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:14px 2px 18px;gap:10px}.brand{font-weight:900;letter-spacing:.13em;font-size:13px;color:var(--gold)}.subtitle{color:var(--muted);font-size:12px;margin-top:3px}.toolbar{display:flex;gap:7px}.toolbar button{min-height:38px;font-size:13px;padding:7px 10px}.setup{max-width:1000px;margin:0 auto 14px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.setup label{color:var(--muted);font-size:13px}.setup select{background:var(--panel2);color:var(--text);border:1px solid var(--line);padding:9px;border-radius:10px;margin-left:6px}.players{max-width:1000px;margin:auto}.player{background:linear-gradient(145deg,var(--player-bg,#292929),#1b1b1b);border:1px solid var(--player-border,#555);border-radius:18px;padding:12px;min-width:0;box-shadow:0 8px 24px #0003}.player-head{display:flex;align-items:center;justify-content:space-between;gap:6px}.name{font-weight:800;font-size:15px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.name[contenteditable=true]{outline:1px dashed var(--gold);border-radius:5px;padding:2px 4px}.life{display:flex;align-items:center;justify-content:center;gap:44px;margin:9px 0}.life button{width:44px;height:54px;font-size:25px;font-weight:500}.life-value{font-size:clamp(42px,10vw,62px);font-weight:850;letter-spacing:-.06em;font-variant-numeric:tabular-nums;line-height:1}.life-value.low{color:var(--red)}.life-value{cursor:pointer;min-width:90px;text-align:center}
+.life-input{width:130px;height:54px;font-size:clamp(30px,9vw,44px);font-weight:850;text-align:center;background:#111720;color:var(--text);border:1px solid var(--gold);border-radius:12px;padding:2px;font-variant-numeric:tabular-nums;-moz-appearance:textfield}
+.life-input::-webkit-outer-spin-button,.life-input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}.minirow{display:flex;gap:6px;justify-content:center;margin-top:4px}.minirow button{min-height:31px;padding:3px 10px;font-size:12px;color:var(--muted)}.section{border-top:1px solid #ffffff12;margin-top:12px;padding-top:10px}.section-title{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);font-weight:800;margin-bottom:7px;display:flex;justify-content:space-between;align-items:center}.section-title button{min-height:27px;padding:2px 8px;font-size:11px}.counter-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}.counter-grid .counter{flex:0 0 calc((100% - 6px) / 2);max-width:calc((100% - 6px) / 2)}.counter{background:#171717;border:1px solid #414141;border-radius:11px;padding:7px 8px;min-width:0}.counter-top{display:flex;justify-content:space-between;gap:4px;align-items:center;font-size:12px;color:#dce2eb}.counter-num{font-size:23px;font-weight:800;font-variant-numeric:tabular-nums;text-align:center;margin:3px 0}.counter-actions{display:flex;justify-content:center;gap:6px}.counter-actions button{min-height:30px;min-width:35px;padding:2px 8px}.counter-actions .value{font-size:11px;color:var(--muted);min-width:38px}
 .counter.double{padding:9px 10px}
 .double-values{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;margin:7px 0 9px}
 .double-value{font-size:30px;font-weight:850;line-height:1.1;font-variant-numeric:tabular-nums}
@@ -22,29 +23,25 @@ button,input{font:inherit}button{border:1px solid var(--line);background:var(--p
 .counter-type{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .counter-add-actions{display:flex;gap:5px}
 .counter-add-actions button{font-size:10px;min-height:27px;padding:2px 7px}.commander-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.commander-item{background:#171717;border:1px solid #414141;border-radius:10px;padding:7px;font-size:11px;color:var(--muted)}.commander-item strong{display:block;color:var(--text);font-size:19px;margin:3px 0}.commander-item button{min-height:28px;padding:2px 8px}.empty{font-size:12px;color:var(--muted)}.bottom{max-width:1000px;margin:14px auto;color:var(--muted);font-size:11px;text-align:center}.modal{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;justify-content:center;padding:12px;z-index:5}.modal.open{display:flex}.dialog{width:min(100%,460px);background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 20px 60px #0009}.dialog h2{margin:0 0 12px;font-size:18px}.dialog input,.dialog select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#111720;color:var(--text);margin:6px 0 12px}.dialog label{font-size:12px;color:var(--muted)}.dialog-actions{display:flex;gap:8px;justify-content:flex-end}.hint{font-size:12px;color:var(--muted);line-height:1.5}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#303b4b;padding:10px 15px;border-radius:30px;font-size:12px;opacity:0;pointer-events:none;transition:.2s}.toast.show{opacity:1}
-@media(min-width:700px){.player{padding:16px}.counter-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:380px){body{padding-left:8px;padding-right:8px}.players{gap:7px}.player{padding:9px}.name{font-size:13px}.life button{width:38px}.counter-grid{grid-template-columns:1fr}.commander-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:700px){.player{padding:16px}.counter-grid .counter{flex-basis:calc((100% - 12px) / 3);max-width:calc((100% - 12px) / 3)}}
+@media(max-width:380px){body{padding-left:8px;padding-right:8px}.players{gap:7px}.player{padding:9px}.name{font-size:13px}.life button{width:38px}.life{gap:38px}.counter-grid .counter{flex-basis:100%;max-width:100%}.commander-grid{grid-template-columns:1fr 1fr}}
 
 /* Esquemas de cor das boxes dos jogadores */
-.player.theme-yellow{--player-bg:#51451f;--player-border:#a98c3e}
+.player.theme-purple{--player-bg:#41295c;--player-border:#8a63b8}
 .player.theme-red{--player-bg:#512626;--player-border:#a65353}
-.player.theme-blue{--player-bg:#243d58;--player-border:#527fae}
-.player.theme-green{--player-bg:#294332;--player-border:#54866b}
+.player.theme-orange{--player-bg:#5c3a14;--player-border:#e08a2e}
+.player.theme-teal{--player-bg:#18474a;--player-border:#3fb0a8}
 .player.theme-pink{--player-bg:#4c2d3d;--player-border:#ad718e}
 .player.theme-brown{--player-bg:#493528;--player-border:#88664f}
-.player.theme-yellow .section,.player.theme-red .section,.player.theme-blue .section,
-.player.theme-green .section,.player.theme-pink .section,.player.theme-brown .section{border-top-color:#ffffff24}
+.player.theme-purple .section,.player.theme-red .section,.player.theme-orange .section,
+.player.theme-teal .section,.player.theme-pink .section,.player.theme-brown .section{border-top-color:#ffffff24}
 .color-picker{width:32px;height:32px;min-height:32px;border-radius:50%;padding:0;border:2px solid #ffffff80;position:relative}
 .color-picker::after{content:"";position:absolute;inset:7px;border:1px solid #ffffffaa;border-radius:50%}
-.color-picker.theme-yellow{background:#b99b52}.color-picker.theme-red{background:#a94f50}
-.color-picker.theme-blue{background:#527fae}.color-picker.theme-green{background:#54866b}
-.color-picker.theme-pink{background:#ad718e}.color-picker.theme-brown{background:#88664f}
 .player-select-wrap{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .player-select-wrap select{background:#252525;color:var(--text);border:1px solid #555;padding:9px 12px;border-radius:10px;min-width:155px}
 .player-nav{display:flex;align-items:center;gap:7px}
 .player-nav button{min-height:36px;padding:5px 10px}
 .player-hidden{display:none}
-
 
 /* Edição direta do nome e reorganização dos contadores */
 .counter-name{cursor:text;min-width:0;overflow-wrap:anywhere}
@@ -55,14 +52,84 @@ button,input{font:inherit}button{border:1px solid var(--line);background:var(--p
 .counter.drop-target{border:2px dashed var(--gold);transform:scale(1.015)}
 .counter-name{user-select:text;-webkit-user-select:text}
 
+/* Contadores de mana: 4 em uma única linha, cor conforme a mana */
+.mana-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.mana{--m-bg:#222;--m-border:#555;--m-text:#f3f3f3;--m-icon-bg:#555;--m-icon:#fff;background:var(--m-bg);border:1px solid var(--m-border);color:var(--m-text);border-radius:11px;padding:7px 4px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px}
+.mana-symbols{display:flex;justify-content:center}
+.mana-symbol{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid #0006}
+.mana-symbols .mana-symbol+.mana-symbol{margin-left:-7px}
+.sym-W{background:#f8f3d6;color:#5b4f1e}.sym-U{background:#2f78c4;color:#eaf4ff}.sym-G{background:#2f8a4f;color:#e9fff0}
+.mana-symbol svg{width:20px;height:20px;fill:currentColor}
+.mana-num{font-size:23px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+.mana-actions{display:flex;gap:4px}
+.mana-actions button{min-height:30px;min-width:28px;padding:2px 6px;background:#0003;border-color:var(--m-border);color:var(--m-text)}
+.mana-W{--m-bg:#4d4a3a;--m-border:#c9c08f}
+.mana-G{--m-bg:#1f4a30;--m-border:#4f9c6a}
+.mana-U{--m-bg:#1d3d5f;--m-border:#4f8ac4}
+.mana-WU{--m-border:#8fa6b8;background:linear-gradient(135deg,#4d4a3a,#1d3d5f)}
+.mana-UG{--m-border:#4f9ab0;background:linear-gradient(135deg,#1d3d5f,#1f4a30)}
+.mana-WUG{--m-border:#8fa6b8;grid-column:1/-1;flex-direction:row;justify-content:center;gap:18px;background:linear-gradient(135deg,#4d4a3a,#1d3d5f 50%,#1f4a30)}
+.mana-GW{--m-border:#8fae7a;background:linear-gradient(135deg,#1f4a30,#4d4a3a)}
+@media(max-width:380px){.mana{padding:6px 2px}.mana-actions button{min-width:25px;padding:2px 4px}.mana-symbol{width:26px;height:26px}.mana-num{font-size:20px}}
+
+/* Seleção de jogador por radio buttons e janela de ajustes */
+.player-radios{display:flex;gap:6px;flex-wrap:wrap}
+.player-radio{display:flex;align-items:center;gap:7px;padding:8px 12px;border:1px solid #555;background:#252525;border-radius:999px;cursor:pointer;font-size:13px;max-width:100%}
+.player-radio input{accent-color:var(--player-border,#aaa);margin:0;width:16px;height:16px}
+.player-radio span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:120px}
+.player-radio:has(input:checked){background:var(--player-bg,#333);border-color:var(--player-border,#aaa)}
+.player-radio.theme-purple{--player-bg:#41295c;--player-border:#8a63b8}
+.player-radio.theme-red{--player-bg:#512626;--player-border:#a65353}
+.player-radio.theme-orange{--player-bg:#5c3a14;--player-border:#e08a2e}
+.player-radio.theme-teal{--player-bg:#18474a;--player-border:#3fb0a8}
+.player-radio.theme-pink{--player-bg:#4c2d3d;--player-border:#ad718e}
+.player-radio.theme-brown{--player-bg:#493528;--player-border:#88664f}
+.settings-dialog{max-height:88vh;overflow-y:auto}
+.settings-dialog h3{margin:6px 0 4px;font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.theme-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center}
+.theme-row .theme-row-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+.theme-row select{margin:4px 0}
+
+/* Números editáveis ao clicar */
+[data-edit]{cursor:pointer}
+.num-input{font:inherit;font-weight:800;text-align:center;width:min(100%,76px);min-width:0;height:1.45em;background:#111720;color:var(--text);border:1px solid var(--gold);border-radius:8px;padding:0;margin:0;-moz-appearance:textfield;user-select:text;-webkit-user-select:text}
+.num-input::-webkit-outer-spin-button,.num-input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.life-input{user-select:text;-webkit-user-select:text}
+.double-values .num-input{justify-self:center}
+.commander-item .num-input{display:block;margin:3px 0}
+
+/* Carta do comandante (duplo toque vira) */
+.cmd-card{width:min(52vw,200px);aspect-ratio:488/680;margin:0 auto 10px;perspective:900px;touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:pointer}
+.cmd-card-inner{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.cmd-card.flipped .cmd-card-inner{transform:rotateY(180deg)}
+.cmd-face{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:4.5% / 3.2%;background:#2a2a2a;backface-visibility:hidden;-webkit-backface-visibility:hidden;-webkit-user-drag:none}
+.cmd-face.back{transform:rotateY(180deg)}
+.cmd-card-wrap{display:flex;flex-direction:column;align-items:flex-start;width:100%;margin-bottom:10px}
+.counter-grid[hidden],.counter-add-actions[hidden]{display:none}
+.cmd-card{margin:0 0 8px;transition:opacity .25s,filter .25s}
+.cmd-card.zone-exile{opacity:.2}
+.cmd-card.zone-graveyard{filter:grayscale(1);opacity:.5}
+.cmd-zones{display:flex;justify-content:flex-start;gap:18px;font-size:13px}
+.cmd-zones label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.cmd-zones input{width:18px;height:18px;margin:0;accent-color:#bbb}
+.cmd-layout{display:flex;align-items:center;gap:10px}
+.cmd-layout .cmd-card-wrap{flex:0 0 auto;width:min(38vw,160px);margin-bottom:0}
+.cmd-layout .cmd-card{width:100%}
+.cmd-layout .counter-grid{flex:1 1 0;min-width:0}
+.cmd-layout .counter-grid .counter{flex-basis:100%;max-width:100%}
+.cmd-zones{flex-wrap:wrap;gap:6px 14px}
+@media(min-width:700px){
+  .cmd-layout{gap:24px}
+  .cmd-layout .cmd-card-wrap{width:260px}
+  .cmd-layout .counter-grid .counter{max-width:220px}
+}
 </style>
 </head>
 <body>
 <header class="top"><div><div class="brand">COMMAND ZONE</div><div class="subtitle">Commander · Life & token tracker</div></div><div class="toolbar"><button class="ghost" id="resetBtn">↺ Reiniciar</button><button class="ghost" id="settingsBtn">⚙ Ajustes</button></div></header>
 <div class="setup">
-  <div><label for="playerCount">Jogadores na partida</label><select id="playerCount"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select></div>
-  <div class="player-select-wrap"><label for="playerSelect">Exibir jogador</label><select id="playerSelect" aria-label="Selecionar jogador"></select></div>
-  <div class="hint">Toque no nome para editar · vida inicial: 40</div>
+  <div class="player-radios" id="playerRadios" role="radiogroup" aria-label="Exibir jogador"></div>
+  <div class="hint">Nomes e cores em ⚙ Ajustes · vida inicial: 40</div>
 </div>
 <main class="players" id="players"></main>
 <div class="bottom">Os dados ficam salvos neste dispositivo. Dano de comandante é registrado por oponente.</div>
@@ -76,6 +143,14 @@ button,input{font:inherit}button{border:1px solid var(--line);background:var(--p
 </div>
 <div class="dialog-actions"><button id="cancelModal">Cancelar</button><button class="primary" id="saveModal">Adicionar</button></div>
 </div></div>
+<div class="modal" id="settingsModal"><div class="dialog settings-dialog">
+<h2>Ajustes</h2>
+<label for="playerCount">Jogadores na partida</label>
+<select id="playerCount"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
+<h3>Nome e cor de cada jogador</h3>
+<div id="themeList"></div>
+<div class="dialog-actions"><button class="primary" id="closeSettings">Fechar</button></div>
+</div></div>
 <div class="toast" id="toast"></div>
 <script>
 // ============================================================
@@ -84,36 +159,69 @@ button,input{font:inherit}button{border:1px solid var(--line);background:var(--p
 const $ = selector => document.querySelector(selector);
 
 const PLAYER_THEMES = [
-  { id: "yellow", label: "Amarelo" },
+  { id: "purple", label: "Roxo" },
   { id: "red", label: "Vermelho" },
-  { id: "blue", label: "Azul" },
-  { id: "green", label: "Verde" },
+  { id: "orange", label: "Laranja" },
+  { id: "teal", label: "Teal" },
   { id: "pink", label: "Rosa" },
   { id: "brown", label: "Marrom" }
 ];
 
-const createBaseCounters = () => [
-  { type: "simple", name: "Clue", value: 0 },
-  { type: "simple", name: "Tesouro", value: 0 },
-  { type: "simple", name: "Comida", value: 0 },
-  { type: "simple", name: "+1/+1", value: 0 }
+// Ícones SVG simples de cada cor de mana.
+const MANA_ICONS = {
+  W: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M11 1h2v4h-2zM11 19h2v4h-2zM1 11h4v2H1zM19 11h4v2h-4zM4.2 5.6l1.4-1.4 2.8 2.8-1.4 1.4zM15.6 17l1.4-1.4 2.8 2.8-1.4 1.4zM4.2 18.4L7 15.6l1.4 1.4-2.8 2.8zM15.6 7L18.4 4.2l1.4 1.4L17 8.4z"/></svg>',
+  U: '<svg viewBox="0 0 24 24"><path d="M12 2C12 2 5 10.5 5 15a7 7 0 0 0 14 0C19 10.5 12 2 12 2z"/></svg>',
+  G: '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><circle cx="7" cy="12" r="4"/><circle cx="17" cy="12" r="4"/><path d="M10.5 12h3v10h-3z"/></svg>'
+};
+
+// Contadores de mana fixos: 3 mono, 3 bicolores e 1 box larga com as três cores.
+// "cls" define a cor do box; "colors" define os símbolos exibidos.
+const MANA_TYPES = [
+  { id: "W",  cls: "W",  colors: ["W"],      label: "Mana branca" },
+  { id: "U",  cls: "U",  colors: ["U"],      label: "Mana azul" },
+  { id: "G",  cls: "G",  colors: ["G"],      label: "Mana verde" },
+  { id: "WU", cls: "WU", colors: ["W", "U"], label: "Mana branca e azul" },
+  { id: "UG", cls: "UG", colors: ["U", "G"], label: "Mana azul e verde" },
+  { id: "GW", cls: "GW", colors: ["G", "W"], label: "Mana verde e branca" },
+  { id: "WUG", cls: "WUG", colors: ["W", "U", "G"], label: "Mana branca, azul e verde" }
 ];
+
+const createBaseCounters = () => [
+  { type: "double", name: "Criatura 1", attack: 1, defense: 1 },
+  { type: "double", name: "Criatura 2", attack: 1, defense: 1 }
+];
+
+// Contador duplo padrão da seção Comandante.
+const createBaseCmdCounters = () => [
+  { type: "double", name: "Comandante", attack: 3, defense: 5 }
+];
+
+// Carta exibida na seção Comandante (Commander Spock, deck Landing Party) e verso de carta de Magic.
+const CARD_FRONT = "https://api.scryfall.com/cards/named?exact=Commander+Spock&set=trc&format=image&version=normal";
+const CARD_BACK = "https://backs.scryfall.io/large/2/2/222b7a3b-2321-4d4c-af19-19338b134971.jpg";
+
+const createBaseMana = () => Object.fromEntries(MANA_TYPES.map(mana => [mana.id, 0]));
 
 const createPlayer = index => ({
   name: `Jogador ${index + 1}`,
   life: 40,
   theme: PLAYER_THEMES[index % PLAYER_THEMES.length].id,
   counters: createBaseCounters(),
+  cmdCounters: createBaseCmdCounters(),
+  cardFlipped: true, // carta começa virada para baixo
+  cardZone: null,
+  mana: createBaseMana(),
   commander: {}
 });
 
 const createDefaultPlayers = () =>
-  Array.from({ length: 4 }, (_, index) => createPlayer(index));
+  Array.from({ length: 2 }, (_, index) => createPlayer(index));
 
 let players = createDefaultPlayers();
-let playerCount = 4;
+let playerCount = 2;
 let selectedPlayer = 0;
 let modalTarget = null;
+let modalList = "counters";
 let modalType = "simple";
 
 // ============================================================
@@ -133,6 +241,24 @@ function saveGame() {
   }
 }
 
+// Normaliza uma lista de contadores vinda do armazenamento.
+function normalizeCounters(list) {
+  return (list || []).map(counter =>
+    counter.type === "double"
+      ? {
+          type: "double",
+          name: counter.name || "Criatura",
+          attack: Number(counter.attack ?? 1),
+          defense: Number(counter.defense ?? 1)
+        }
+      : {
+          type: "simple",
+          name: counter.name || "Contador",
+          value: Number(counter.value || 0)
+        }
+  );
+}
+
 // Carrega dados antigos e atuais, mantendo compatibilidade com a versão anterior.
 function loadGame() {
   try {
@@ -144,26 +270,38 @@ function loadGame() {
     selectedPlayer = Number(saved.selectedPlayer || 0);
 
     players.forEach((player, index) => {
+      // Migra temas antigos para os novos.
+      player.theme = { yellow: "purple", blue: "orange", green: "teal" }[player.theme] || player.theme;
       player.theme = PLAYER_THEMES.some(theme => theme.id === player.theme)
         ? player.theme
         : PLAYER_THEMES[index % PLAYER_THEMES.length].id;
 
-      player.counters = (player.counters || []).map(counter =>
-        counter.type === "double"
-          ? {
-              type: "double",
-              name: counter.name || "Criatura",
-              attack: Number(counter.attack ?? 1),
-              defense: Number(counter.defense ?? 1)
-            }
-          : {
-              type: "simple",
-              name: counter.name || "Contador",
-              value: Number(counter.value || 0)
-            }
-      );
+      player.counters = normalizeCounters(player.counters);
+      player.cmdCounters = Array.isArray(player.cmdCounters)
+        ? normalizeCounters(player.cmdCounters)
+        : createBaseCmdCounters();
+      player.cardFlipped = Boolean(player.cardFlipped);
+      player.cardZone = ["exile", "graveyard"].includes(player.cardZone) ? player.cardZone : null;
+
+      // Partidas salvas antes dos contadores de mana ganham valores zerados.
+      const savedMana = player.mana || {};
+      player.mana = {};
+      MANA_TYPES.forEach(mana => {
+        player.mana[mana.id] = Math.max(0, Number(savedMana[mana.id]) || 0);
+      });
 
       player.commander = player.commander || {};
+    });
+
+    // Garante que dois jogadores nunca fiquem com a mesma cor.
+    const usedThemes = [];
+    players.forEach(player => {
+      if (usedThemes.includes(player.theme)) {
+        player.theme = PLAYER_THEMES.find(theme =>
+          !usedThemes.includes(theme.id) && !players.some(other => other !== player && other.theme === theme.id)
+        )?.id || player.theme;
+      }
+      usedThemes.push(player.theme);
     });
   } catch (error) {
     console.warn("Não foi possível recuperar a partida salva.", error);
@@ -199,23 +337,31 @@ function showToast(message) {
 
 // Soma ou subtrai pontos de vida do jogador selecionado.
 function changeLife(playerIndex, amount) {
-  players[playerIndex].life = Math.max(-999, players[playerIndex].life + amount);
+  players[playerIndex].life = Math.max(-9999, Math.min(9999, players[playerIndex].life + amount));
   render();
   saveGame();
 }
 
 // Atualiza a quantidade de um contador simples.
-function changeSimpleCounter(playerIndex, counterIndex, amount) {
-  const counter = players[playerIndex].counters[counterIndex];
+function changeSimpleCounter(playerIndex, listKey, counterIndex, amount) {
+  const counter = players[playerIndex][listKey][counterIndex];
   counter.value = Math.max(0, counter.value + amount);
   render();
   saveGame();
 }
 
 // Atualiza ataque ou defesa de um contador duplo.
-function changeDoubleCounter(playerIndex, counterIndex, attribute, amount) {
-  const counter = players[playerIndex].counters[counterIndex];
+function changeDoubleCounter(playerIndex, listKey, counterIndex, attribute, amount) {
+  const counter = players[playerIndex][listKey][counterIndex];
   counter[attribute] = Math.max(-99, (Number(counter[attribute]) || 0) + amount);
+  render();
+  saveGame();
+}
+
+// Atualiza a quantidade de uma mana (W, G, U ou C).
+function changeMana(playerIndex, manaId, amount) {
+  const mana = players[playerIndex].mana;
+  mana[manaId] = Math.max(0, (Number(mana[manaId]) || 0) + amount);
   render();
   saveGame();
 }
@@ -235,6 +381,10 @@ function changeCommanderDamage(targetIndex, sourceIndex, amount) {
 // Aplica um dos seis esquemas de cor à box do jogador.
 function changePlayerTheme(playerIndex, themeId) {
   if (!PLAYER_THEMES.some(theme => theme.id === themeId)) return;
+  // Se outro jogador já usa a cor, ele recebe a cor que este jogador estava usando.
+  const previousTheme = players[playerIndex].theme;
+  const holder = players.find((other, index) => index !== playerIndex && other.theme === themeId);
+  if (holder) holder.theme = previousTheme;
   players[playerIndex].theme = themeId;
   render();
   saveGame();
@@ -244,18 +394,30 @@ function changePlayerTheme(playerIndex, themeId) {
 // ALTERNÂNCIA E SELEÇÃO DE JOGADORES
 // ============================================================
 
-// Atualiza as opções do dropdown com os nomes atuais dos jogadores.
+// Desenha os radio buttons de jogadores; só o selecionado mostra seus contadores.
 function renderPlayerSelector() {
-  const selector = $("#playerSelect");
-  selector.innerHTML = players.map((player, index) =>
-    `<option value="${index}">${escapeHTML(player.name || `Jogador ${index + 1}`)}</option>`
-  ).join("");
-
   selectedPlayer = Math.max(0, Math.min(selectedPlayer, players.length - 1));
-  selector.value = String(selectedPlayer);
+  $("#playerRadios").innerHTML = players.map((player, index) => `
+    <label class="player-radio theme-${player.theme}">
+      <input type="radio" name="playerView" value="${index}" ${index === selectedPlayer ? "checked" : ""}>
+      <span>${escapeHTML(player.name || `Jogador ${index + 1}`)}</span>
+    </label>`).join("");
 }
 
-// Alterna para outro jogador usando o dropdown.
+// Desenha a lista de cores por jogador dentro dos ajustes.
+function renderSettings() {
+  $("#themeList").innerHTML = players.map((player, index) => `
+    <div class="theme-row">
+      <input type="text" maxlength="22" value="${escapeHTML(player.name)}" data-name-player="${index}" aria-label="Nome do jogador ${index + 1}">
+      <select data-theme-player="${index}" aria-label="Cor do jogador ${index + 1}">
+        ${PLAYER_THEMES.map(theme =>
+          `<option value="${theme.id}" ${theme.id === player.theme ? "selected" : ""}>${theme.label}</option>`
+        ).join("")}
+      </select>
+    </div>`).join("");
+}
+
+// Alterna para outro jogador usando os radio buttons.
 function selectPlayer(index) {
   selectedPlayer = Math.max(0, Math.min(Number(index) || 0, players.length - 1));
   render();
@@ -267,61 +429,64 @@ function selectPlayer(index) {
 // ============================================================
 
 // Cria a interface de um contador simples.
-function renderSimpleCounter(counter, playerIndex, counterIndex) {
+function renderSimpleCounter(counter, playerIndex, counterIndex, listKey = "counters") {
   return `
-    <div class="counter" data-counter-index="${counterIndex}">
+    <div class="counter" data-counter-index="${counterIndex}" data-list="${listKey}">
       <div class="counter-top">
-        <span class="counter-name" contenteditable="true" spellcheck="false" data-counter-name="${playerIndex}:${counterIndex}" aria-label="Editar nome do contador">${escapeHTML(counter.name)}</span>
+        <span class="counter-name" contenteditable="true" spellcheck="false" data-counter-name="${playerIndex}:${counterIndex}:${listKey}" aria-label="Editar nome do contador">${escapeHTML(counter.name)}</span>
         <button class="ghost" style="min-height:24px;padding:0 6px"
-          data-act="removeCounter" data-p="${playerIndex}" data-c="${counterIndex}"
+          data-act="removeCounter" data-p="${playerIndex}" data-c="${counterIndex}" data-l="${listKey}"
           aria-label="Remover ${escapeHTML(counter.name)}">×</button>
       </div>
-      <div class="counter-num">${counter.value}</div>
+      <div class="counter-num" data-edit="simple" data-p="${playerIndex}" data-l="${listKey}" data-c="${counterIndex}">${counter.value}</div>
       <div class="counter-actions">
-        <button data-act="simple" data-p="${playerIndex}" data-c="${counterIndex}" data-n="-1">−</button>
-        <button data-act="simple" data-p="${playerIndex}" data-c="${counterIndex}" data-n="1">+</button>
+        <button data-act="simple" data-p="${playerIndex}" data-l="${listKey}" data-c="${counterIndex}" data-n="-1">−</button>
+        <button data-act="simple" data-p="${playerIndex}" data-l="${listKey}" data-c="${counterIndex}" data-n="1">+</button>
       </div>
     </div>`;
 }
 
 // Cria a interface de um contador duplo (ataque / defesa).
-function renderDoubleCounter(counter, playerIndex, counterIndex) {
+function renderDoubleCounter(counter, playerIndex, counterIndex, listKey = "counters") {
   return `
-    <div class="counter double" data-counter-index="${counterIndex}">
+    <div class="counter double" data-counter-index="${counterIndex}" data-list="${listKey}">
       <div class="counter-top">
-        <span class="counter-name" contenteditable="true" spellcheck="false" data-counter-name="${playerIndex}:${counterIndex}" aria-label="Editar nome do contador">${escapeHTML(counter.name)}</span>
+        <span class="counter-name" contenteditable="true" spellcheck="false" data-counter-name="${playerIndex}:${counterIndex}:${listKey}" aria-label="Editar nome do contador">${escapeHTML(counter.name)}</span>
         <button class="ghost" style="min-height:24px;padding:0 6px"
-          data-act="removeCounter" data-p="${playerIndex}" data-c="${counterIndex}"
+          data-act="removeCounter" data-p="${playerIndex}" data-c="${counterIndex}" data-l="${listKey}"
           aria-label="Remover ${escapeHTML(counter.name)}">×</button>
       </div>
       <div class="double-values">
-        <div class="double-value">${counter.attack}</div>
+        <div class="double-value" data-edit="double" data-stat="attack" data-p="${playerIndex}" data-l="${listKey}" data-c="${counterIndex}">${counter.attack}</div>
         <div class="double-divider">/</div>
-        <div class="double-value">${counter.defense}</div>
+        <div class="double-value" data-edit="double" data-stat="defense" data-p="${playerIndex}" data-l="${listKey}" data-c="${counterIndex}">${counter.defense}</div>
       </div>
       <div class="double-controls">
         <div class="stat-control">
-          <button data-act="double" data-p="${playerIndex}" data-c="${counterIndex}" data-stat="attack" data-n="-1">−</button>
-          <button data-act="double" data-p="${playerIndex}" data-c="${counterIndex}" data-stat="attack" data-n="1">+</button>
+          <button data-act="double" data-p="${playerIndex}" data-l="${listKey}" data-c="${counterIndex}" data-stat="attack" data-n="-1">−</button>
+          <button data-act="double" data-p="${playerIndex}" data-l="${listKey}" data-c="${counterIndex}" data-stat="attack" data-n="1">+</button>
         </div>
         <div class="stat-control">
-          <button data-act="double" data-p="${playerIndex}" data-c="${counterIndex}" data-stat="defense" data-n="-1">−</button>
-          <button data-act="double" data-p="${playerIndex}" data-c="${counterIndex}" data-stat="defense" data-n="1">+</button>
+          <button data-act="double" data-p="${playerIndex}" data-l="${listKey}" data-c="${counterIndex}" data-stat="defense" data-n="-1">−</button>
+          <button data-act="double" data-p="${playerIndex}" data-l="${listKey}" data-c="${counterIndex}" data-stat="defense" data-n="1">+</button>
         </div>
       </div>
     </div>`;
 }
 
-// Cria o seletor de cor da box do jogador.
-function renderThemePicker(playerIndex, currentTheme) {
-  return `
-    <div class="player-nav" aria-label="Cor da box">
-      <select class="theme-select" data-theme-player="${playerIndex}" aria-label="Cor do jogador">
-        ${PLAYER_THEMES.map(theme =>
-          `<option value="${theme.id}" ${theme.id === currentTheme ? "selected" : ""}>${theme.label}</option>`
-        ).join("")}
-      </select>
-    </div>`;
+// Cria os 4 contadores de mana (fixos, sem remoção e sem reordenação).
+function renderManaCounters(player, playerIndex) {
+  return MANA_TYPES.map(mana => `
+    <div class="mana mana-${mana.cls}">
+      <div class="mana-symbols" role="img" aria-label="${mana.label}">
+        ${mana.colors.map(color => `<span class="mana-symbol sym-${color}">${MANA_ICONS[color]}</span>`).join("")}
+      </div>
+      <div class="mana-num" data-edit="mana" data-p="${playerIndex}" data-m="${mana.id}">${Number(player.mana?.[mana.id]) || 0}</div>
+      <div class="mana-actions">
+        <button data-act="mana" data-p="${playerIndex}" data-m="${mana.id}" data-n="-1" aria-label="Diminuir ${mana.label}">−</button>
+        <button data-act="mana" data-p="${playerIndex}" data-m="${mana.id}" data-n="1" aria-label="Aumentar ${mana.label}">+</button>
+      </div>
+    </div>`).join("");
 }
 
 // ============================================================
@@ -336,11 +501,15 @@ function renderSelectedPlayer() {
   const player = players[selectedPlayer];
   if (!player) return;
 
-  const countersHTML = player.counters.map((counter, counterIndex) =>
+  const renderList = listKey => (player[listKey] || []).map((counter, counterIndex) =>
     counter.type === "double"
-      ? renderDoubleCounter(counter, selectedPlayer, counterIndex)
-      : renderSimpleCounter(counter, selectedPlayer, counterIndex)
+      ? renderDoubleCounter(counter, selectedPlayer, counterIndex, listKey)
+      : renderSimpleCounter(counter, selectedPlayer, counterIndex, listKey)
   ).join("");
+  const countersHTML = renderList("counters");
+  const cmdCountersHTML = renderList("cmdCounters");
+  // Contadores do comandante só aparecem com a carta virada para cima e fora de exílio/cemitério.
+  const hideCmdCounters = Boolean(player.cardFlipped || player.cardZone);
 
   const opponents = players
     .map((opponent, index) => ({ opponent, index }))
@@ -349,24 +518,22 @@ function renderSelectedPlayer() {
   const commanderHTML = opponents.map(({ opponent, index }) => `
     <div class="commander-item">
       ${escapeHTML(opponent.name)}
-      <strong>${player.commander[index] || 0}</strong>
+      <strong data-edit="cmd" data-p="${selectedPlayer}" data-s="${index}">${player.commander[index] || 0}</strong>
       <button data-act="cmd" data-p="${selectedPlayer}" data-s="${index}" data-n="-1">−</button>
       <button data-act="cmd" data-p="${selectedPlayer}" data-s="${index}" data-n="1">+</button>
     </div>
   `).join("");
 
   const card = document.createElement("section");
-  card.className = `player theme-${player.theme || "yellow"}`;
+  card.className = `player theme-${player.theme || "purple"}`;
   card.innerHTML = `
     <div class="player-head">
-      <div class="name" contenteditable="true" spellcheck="false"
-        data-name="${selectedPlayer}" aria-label="Nome do jogador">${escapeHTML(player.name)}</div>
-      ${renderThemePicker(selectedPlayer, player.theme || "yellow")}
+      <div class="name">${escapeHTML(player.name || `Jogador ${selectedPlayer + 1}`)}</div>
     </div>
 
     <div class="life">
       <button aria-label="Diminuir vida" data-act="life" data-p="${selectedPlayer}" data-n="-1">−</button>
-      <div class="life-value ${player.life <= 10 ? "low" : ""}">${player.life}</div>
+      <div class="life-value ${player.life <= 10 ? "low" : ""}" data-edit="life" data-p="${selectedPlayer}" title="Toque para editar" aria-label="Pontos de vida: ${player.life}. Toque para editar">${player.life}</div>
       <button aria-label="Aumentar vida" data-act="life" data-p="${selectedPlayer}" data-n="1">+</button>
     </div>
 
@@ -381,11 +548,41 @@ function renderSelectedPlayer() {
       <div class="section-title">
         <span>Fichas e marcadores</span>
         <div class="counter-add-actions">
-          <button data-act="addSimple" data-p="${selectedPlayer}">＋ Simples</button>
-          <button data-act="addDouble" data-p="${selectedPlayer}">＋ Duplo</button>
+          <button data-act="addSimple" data-p="${selectedPlayer}" data-l="counters">＋ Simples</button>
+          <button data-act="addDouble" data-p="${selectedPlayer}" data-l="counters">＋ Duplo</button>
         </div>
       </div>
       <div class="counter-grid">${countersHTML}</div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">
+        <span>Comandante</span>
+        <div class="counter-add-actions" data-cmd-only ${hideCmdCounters ? "hidden" : ""}>
+          <button data-act="addSimple" data-p="${selectedPlayer}" data-l="cmdCounters">＋ Simples</button>
+          <button data-act="addDouble" data-p="${selectedPlayer}" data-l="cmdCounters">＋ Duplo</button>
+        </div>
+      </div>
+      <div class="cmd-layout">
+      <div class="cmd-card-wrap">
+      <div class="cmd-card ${player.cardFlipped ? "flipped" : ""} ${player.cardZone ? `zone-${player.cardZone}` : ""}" data-cmd-card="${selectedPlayer}" role="img" aria-label="Carta do comandante. Toque duas vezes para virar">
+        <div class="cmd-card-inner">
+          <img class="cmd-face front" src="${CARD_FRONT}" alt="Commander Spock" draggable="false">
+          <img class="cmd-face back" src="${CARD_BACK}" alt="Verso de carta de Magic" draggable="false">
+        </div>
+      </div>
+      <div class="cmd-zones">
+        <label><input type="checkbox" data-zone="exile" data-p="${selectedPlayer}" ${player.cardZone === "exile" ? "checked" : ""}> Exílio</label>
+        <label><input type="checkbox" data-zone="graveyard" data-p="${selectedPlayer}" ${player.cardZone === "graveyard" ? "checked" : ""}> Cemitério</label>
+      </div>
+      </div>
+      <div class="counter-grid" data-cmd-only ${hideCmdCounters ? "hidden" : ""}>${cmdCountersHTML}</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><span>Mana</span></div>
+      <div class="mana-grid">${renderManaCounters(player, selectedPlayer)}</div>
     </div>
 
     <div class="section">
@@ -403,11 +600,15 @@ function render() {
   players = players.slice(0, playerCount);
 
   while (players.length < playerCount) {
-    players.push(createPlayer(players.length));
+    const newPlayer = createPlayer(players.length);
+    const freeTheme = PLAYER_THEMES.find(theme => !players.some(other => other.theme === theme.id));
+    if (freeTheme) newPlayer.theme = freeTheme.id;
+    players.push(newPlayer);
   }
 
   $("#playerCount").value = String(playerCount);
   renderPlayerSelector();
+  renderSettings();
   renderSelectedPlayer();
 }
 
@@ -416,8 +617,9 @@ function render() {
 // ============================================================
 
 // Abre o formulário para criar um contador simples ou duplo.
-function openCounterModal(playerIndex, type) {
+function openCounterModal(playerIndex, type, listKey = "counters") {
   modalTarget = playerIndex;
+  modalList = listKey;
   modalType = type;
 
   $("#fieldName").value = "";
@@ -452,14 +654,14 @@ function saveNewCounter() {
   }
 
   if (modalType === "double") {
-    players[modalTarget].counters.push({
+    players[modalTarget][modalList].push({
       type: "double",
       name,
       attack: Number($("#fieldAttack").value) || 0,
       defense: Number($("#fieldDefense").value) || 0
     });
   } else {
-    players[modalTarget].counters.push({
+    players[modalTarget][modalList].push({
       type: "simple",
       name,
       value: Math.max(0, Number($("#fieldAmount").value) || 0)
@@ -485,42 +687,140 @@ $("#players").addEventListener("click", event => {
 
   if (action === "life") changeLife(playerIndex, Number(button.dataset.n));
   if (action === "simple") {
-    changeSimpleCounter(playerIndex, Number(button.dataset.c), Number(button.dataset.n));
+    changeSimpleCounter(playerIndex, button.dataset.l, Number(button.dataset.c), Number(button.dataset.n));
   }
   if (action === "double") {
     changeDoubleCounter(
       playerIndex,
+      button.dataset.l,
       Number(button.dataset.c),
       button.dataset.stat,
       Number(button.dataset.n)
     );
   }
+  if (action === "mana") {
+    changeMana(playerIndex, button.dataset.m, Number(button.dataset.n));
+  }
   if (action === "cmd") {
     changeCommanderDamage(playerIndex, Number(button.dataset.s), Number(button.dataset.n));
   }
-  if (action === "addSimple") openCounterModal(playerIndex, "simple");
-  if (action === "addDouble") openCounterModal(playerIndex, "double");
+  if (action === "addSimple") openCounterModal(playerIndex, "simple", button.dataset.l);
+  if (action === "addDouble") openCounterModal(playerIndex, "double", button.dataset.l);
   if (action === "removeCounter") {
-    players[playerIndex].counters.splice(Number(button.dataset.c), 1);
+    players[playerIndex][button.dataset.l || "counters"].splice(Number(button.dataset.c), 1);
     render();
     saveGame();
   }
 });
 
-// Salva a edição do nome ao sair do campo editável.
-$("#players").addEventListener("focusout", event => {
-  if (!event.target.matches("[data-name]")) return;
+// Aplica a cor escolhida no seletor dentro da box.
+$("#themeList").addEventListener("change", event => {
+  if (event.target.matches("[data-theme-player]")) {
+    changePlayerTheme(Number(event.target.dataset.themePlayer), event.target.value);
+  }
+});
 
-  const index = Number(event.target.dataset.name);
-  players[index].name = event.target.textContent.trim().slice(0, 22) || `Jogador ${index + 1}`;
+// Edita o nome do jogador nos ajustes, atualizando a tela principal ao digitar.
+$("#themeList").addEventListener("input", event => {
+  if (!event.target.matches("[data-name-player]")) return;
+  players[Number(event.target.dataset.namePlayer)].name = event.target.value.trim().slice(0, 22);
+  renderPlayerSelector();
+  renderSelectedPlayer();
+  saveGame();
+});
+
+// Se o nome ficar vazio, volta ao nome padrão ao sair do campo.
+$("#themeList").addEventListener("focusout", event => {
+  if (!event.target.matches("[data-name-player]")) return;
+  const index = Number(event.target.dataset.namePlayer);
+  if (players[index].name) return;
+  players[index].name = `Jogador ${index + 1}`;
+  event.target.value = players[index].name;
+  renderPlayerSelector();
+  renderSelectedPlayer();
+  saveGame();
+});
+
+// Descobre qual valor um número clicável controla.
+function getEditTarget(element) {
+  const player = players[Number(element.dataset.p)];
+  if (!player) return null;
+  const kind = element.dataset.edit;
+  const counter = player[element.dataset.l]?.[Number(element.dataset.c)];
+
+  if (kind === "life") return { obj: player, key: "life", min: -9999, max: 9999 };
+  if (kind === "simple" && counter) return { obj: counter, key: "value", min: 0, max: 9999 };
+  if (kind === "double" && counter) return { obj: counter, key: element.dataset.stat, min: -99, max: 999 };
+  if (kind === "mana") return { obj: player.mana, key: element.dataset.m, min: 0, max: 999 };
+  if (kind === "cmd") return { obj: player.commander, key: element.dataset.s, min: 0, max: 999 };
+  return null;
+}
+
+// Clicar em qualquer número (vida, contadores, mana, dano) abre um campo para digitar outro valor.
+$("#players").addEventListener("click", event => {
+  const display = event.target.closest("[data-edit]");
+  if (!display) return;
+
+  const target = getEditTarget(display);
+  if (!target) return;
+
+  const input = document.createElement("input");
+  input.type = "number";
+  input.step = "1";
+  input.className = display.dataset.edit === "life" ? "life-input" : "num-input";
+  input.value = Number(target.obj[target.key]) || 0;
+  input.setAttribute("aria-label", "Novo valor");
+  display.replaceWith(input);
+  input.focus();
+  input.select();
+
+  let finished = false;
+  const finish = save => {
+    if (finished) return;
+    finished = true;
+    const typed = Math.round(Number(input.value));
+    if (save && input.value !== "" && Number.isFinite(typed)) {
+      target.obj[target.key] = Math.max(target.min, Math.min(target.max, typed));
+    }
+    render();
+    saveGame();
+  };
+  input.addEventListener("blur", () => finish(true));
+  input.addEventListener("keydown", keyEvent => {
+    if (keyEvent.key === "Enter") finish(true);
+    if (keyEvent.key === "Escape") finish(false);
+  });
+});
+
+// Exílio e cemitério são exclusivos: marcar um desmarca o outro.
+$("#players").addEventListener("change", event => {
+  if (!event.target.matches("input[data-zone]")) return;
+  const player = players[Number(event.target.dataset.p)];
+  if (!player) return;
+  player.cardZone = event.target.checked ? event.target.dataset.zone : null;
   render();
   saveGame();
 });
 
-// Aplica a cor escolhida no seletor dentro da box.
-$("#players").addEventListener("change", event => {
-  if (event.target.matches("[data-theme-player]")) {
-    changePlayerTheme(Number(event.target.dataset.themePlayer), event.target.value);
+// Dois toques/cliques seguidos na carta do comandante viram a carta.
+let lastCardTap = 0;
+$("#players").addEventListener("click", event => {
+  const card = event.target.closest(".cmd-card");
+  if (!card) return;
+
+  const now = Date.now();
+  if (now - lastCardTap > 400) {
+    lastCardTap = now;
+    return;
+  }
+  lastCardTap = 0;
+  card.classList.toggle("flipped");
+  const player = players[Number(card.dataset.cmdCard)];
+  if (player) {
+    player.cardFlipped = card.classList.contains("flipped");
+    const hide = Boolean(player.cardFlipped || player.cardZone);
+    card.closest(".section").querySelectorAll("[data-cmd-only]").forEach(element => { element.hidden = hide; });
+    saveGame();
   }
 });
 
@@ -528,17 +828,19 @@ $("#players").addEventListener("change", event => {
 $("#players").addEventListener("focusout", event => {
   if (!event.target.matches("[data-counter-name]")) return;
 
-  const [playerIndex, counterIndex] = event.target.dataset.counterName.split(":").map(Number);
+  const [playerText, counterText, listKey] = event.target.dataset.counterName.split(":");
   const newName = event.target.textContent.trim().slice(0, 22);
-  if (!players[playerIndex]?.counters[counterIndex]) return;
+  const counter = players[Number(playerText)]?.[listKey]?.[Number(counterText)];
+  if (!counter) return;
 
-  players[playerIndex].counters[counterIndex].name = newName || "Contador";
+  counter.name = newName || "Contador";
   render();
   saveGame();
 });
 
 // ============================================================
 // REORGANIZAÇÃO DOS CONTADORES POR ARRASTAR E SOLTAR
+// (aplica-se apenas a fichas e marcadores; mana é fixa)
 // ============================================================
 
 let dragState = null;
@@ -546,16 +848,16 @@ let dragStartTimer = null;
 let dragStarted = false;
 
 // Inicia a intenção de arrastar após um toque/clique breve sobre a box.
-// O atraso evita iniciar uma reorganização quando a pessoa só quer tocar em um botão.
 $("#players").addEventListener("pointerdown", event => {
   const counter = event.target.closest(".counter[data-counter-index]");
-  if (!counter || event.target.closest("button") || event.target.isContentEditable) return;
+  if (!counter || event.target.closest("button, input") || event.target.isContentEditable) return;
 
   clearTimeout(dragStartTimer);
   dragStarted = false;
   dragState = {
     pointerId: event.pointerId,
     sourceIndex: Number(counter.dataset.counterIndex),
+    list: counter.dataset.list || "counters",
     sourceElement: counter,
     startX: event.clientX,
     startY: event.clientY,
@@ -587,7 +889,8 @@ document.addEventListener("pointermove", event => {
 
   event.preventDefault();
   const elementUnderPointer = document.elementFromPoint(event.clientX, event.clientY);
-  const target = elementUnderPointer?.closest(".counter[data-counter-index]");
+  const candidate = elementUnderPointer?.closest(".counter[data-counter-index]");
+  const target = candidate && candidate.dataset.list === dragState.list ? candidate : null;
 
   document.querySelectorAll(".counter.drop-target").forEach(item =>
     item.classList.remove("drop-target")
@@ -606,7 +909,7 @@ function finishCounterDrag(event) {
   if (!dragState || event.pointerId !== dragState.pointerId) return;
 
   clearTimeout(dragStartTimer);
-  const { sourceIndex, targetIndex, sourceElement } = dragState;
+  const { sourceIndex, targetIndex, sourceElement, list } = dragState;
 
   sourceElement.classList.remove("dragging");
   document.querySelectorAll(".counter.drop-target").forEach(item =>
@@ -614,7 +917,7 @@ function finishCounterDrag(event) {
   );
 
   if (dragStarted && sourceIndex !== targetIndex) {
-    const counters = players[selectedPlayer].counters;
+    const counters = players[selectedPlayer][list];
     const [movedCounter] = counters.splice(sourceIndex, 1);
     counters.splice(targetIndex, 0, movedCounter);
     render();
@@ -629,8 +932,8 @@ document.addEventListener("pointerup", finishCounterDrag);
 document.addEventListener("pointercancel", finishCounterDrag);
 
 // Alterna entre jogadores quando o dropdown principal é alterado.
-$("#playerSelect").addEventListener("change", event => {
-  selectPlayer(event.target.value);
+$("#playerRadios").addEventListener("change", event => {
+  if (event.target.matches('input[name="playerView"]')) selectPlayer(event.target.value);
 });
 
 // Altera a quantidade de jogadores sem apagar os dados dos jogadores mantidos.
@@ -645,8 +948,10 @@ $("#playerCount").addEventListener("change", event => {
 $("#cancelModal").addEventListener("click", closeCounterModal);
 $("#saveModal").addEventListener("click", saveNewCounter);
 
-$("#settingsBtn").addEventListener("click", () => {
-  showToast("Vida inicial: 40 · Comandante: 21 por jogador");
+$("#settingsBtn").addEventListener("click", () => $("#settingsModal").classList.add("open"));
+$("#closeSettings").addEventListener("click", () => $("#settingsModal").classList.remove("open"));
+$("#settingsModal").addEventListener("click", event => {
+  if (event.target.id === "settingsModal") $("#settingsModal").classList.remove("open");
 });
 
 $("#resetBtn").addEventListener("click", () => {
