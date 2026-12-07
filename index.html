@@ -142,6 +142,7 @@ button,input{font:inherit}button{border:1px solid var(--line);background:var(--p
 .translation-dialog{width:min(100%,560px);max-height:88vh;overflow-y:auto;text-align:left}
 .translation-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
 .translation-head h2{font-size:17px;margin:0}
+.translation-name{background:#171717;border:1px solid #414141;border-radius:12px;padding:12px;margin:10px 0}.translation-name p{margin:0;line-height:1.4;font-size:1.08rem}
 .translation-section{background:#171717;border:1px solid #414141;border-radius:12px;padding:12px;margin:10px 0}
 .translation-section h3{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 7px}
 .translation-section p{margin:0;line-height:1.55;white-space:pre-line}
@@ -205,9 +206,9 @@ button,input{font:inherit}button{border:1px solid var(--line);background:var(--p
 <div class="modal" id="translationModal" role="dialog" aria-modal="true" aria-labelledby="translationTitle">
   <div class="dialog translation-dialog">
     <div class="translation-head"><h2 id="translationTitle">Tradução da carta</h2><button class="ghost icon-btn" id="closeTranslation" aria-label="Fechar tradução">✕</button></div>
-    <div class="translation-section"><h3>1. Tradução do nome</h3><p id="translatedName"></p></div>
-    <div class="translation-section"><h3>2. Texto da carta traduzido</h3><p id="translatedRules"></p></div>
-    <div class="translation-section"><h3>3. Como funciona</h3><p id="translatedHowTo"></p></div>
+    <div class="translation-name"><p><strong><em id="translatedName"></em></strong></p></div>
+    <div class="translation-section"><h3>Descrição traduzida</h3><p id="translatedRules"></p></div>
+    <div class="translation-section"><h3>Como funciona</h3><p id="translatedHowTo"></p></div>
     <p class="translation-note" id="translationNote"></p>
     <div class="dialog-actions"><button class="primary" id="closeTranslationBottom">Fechar</button></div>
   </div>
@@ -1035,6 +1036,101 @@ const CARD_TRANSLATIONS = {
     rules: "Novos mundos estranhos — Você pode fazer esta criatura entrar no campo de batalha como uma cópia de qualquer criatura no campo de batalha, exceto que ela não é lendária e tem “O poder e a resistência desta criatura são iguais ao número de terrenos com nomes diferentes que você controla”.",
     howTo: "Quando o Mestre dos Clones Colossais entrar, você pode escolher qualquer criatura que já esteja no campo de batalha para copiar. Ele copia as características e habilidades copiáveis daquela criatura, mas deixa de ser lendário e recebe uma habilidade que define seu poder e resistência como o número de terrenos com nomes diferentes que você controla. Assim, pode copiar uma criatura com habilidades muito úteis e ainda ter o tamanho determinado pela sua base de terrenos distintos.",
     note: "A cópia não copia marcadores, Auras, Equipamentos nem alterações temporárias da criatura original. Se copiar uma criatura lendária, o Mestre não será lendário."
+  },
+  "Fleet Captain Christopher Pike": {
+    name: "Capitão da Frota Christopher Pike",
+    rules: "Sim — {1}, {T}: Desvire duas outras criaturas alvo.\nNão — {2}, {T}: Vire duas outras criaturas alvo.",
+    howTo: "Você escolhe uma das duas habilidades. A primeira custa uma mana e desvira duas criaturas; a segunda custa duas manas e vira duas criaturas. As duas criaturas escolhidas podem estar viradas ou desviradas, independentemente da habilidade escolhida."
+  },
+  "Giant Space Amoeba": {
+    name: "Ameba Espacial Gigante",
+    rules: "Voar.\nSempre que esta criatura atacar, a criatura alvo que o jogador defensor controla recebe -3/-0 até o final do turno. Em seguida, crie uma ficha que seja uma cópia desta criatura.",
+    howTo: "Ao atacar, você enfraquece uma criatura do oponente, reduzindo seu poder em três até o fim do turno. Depois, cria uma cópia da Ameba, que também terá voar e a habilidade de criar cópias ao atacar. É necessário haver uma criatura válida para escolher como alvo."
+  },
+  "Janice Rand, Essential Aide": {
+    name: "Janice Rand, Ajudante Essencial",
+    rules: "Sempre que um comandante que você controla entrar no campo de batalha ou atacar, coloque um marcador +1/+1 nele. Depois, revele cards do topo do seu grimório até revelar um card de terreno. Coloque esse terreno no campo de batalha virado e os demais cards no fundo do grimório em ordem aleatória.",
+    howTo: "Quando um comandante seu entra ou ataca, ele recebe um marcador +1/+1 e você procura um terreno entre os cards do topo do grimório. O terreno entra virado, aumentando sua quantidade de terrenos. A habilidade considera qualquer comandante que você controle, não apenas o seu comandante principal."
+  },
+  "Lieutenant Hikaru Sulu": {
+    name: "Tenente Hikaru Sulu",
+    rules: "Sempre que Lieutenant Hikaru Sulu ficar virado, ele explora.\n{2}{U}: A criatura alvo não pode ser bloqueada neste turno.",
+    howTo: "Quando Sulu fica virado, revele o card do topo do grimório. Se for terreno, coloque-o na mão. Se não for, coloque um marcador +1/+1 em Sulu e escolha se deixa o card no topo ou o coloca no cemitério. A segunda habilidade permite que uma criatura sua atravesse os bloqueadores naquele turno."
+  },
+  "Lieutenant Nyota Uhura": {
+    name: "Tenente Nyota Uhura",
+    rules: "Novos mundos estranhos — {4}, {T}: O oponente alvo exila os X cards do topo do próprio grimório, sendo X o número de terrenos com nomes diferentes que você controla. Você pode conjurar uma mágica instantânea ou um feitiço dentre esses cards sem pagar seu custo de mana. Depois, aquele jogador coloca os cards restantes no fundo do grimório em ordem aleatória.",
+    howTo: "Pague quatro manas e vire Uhura. Conte seus terrenos com nomes diferentes: essa quantidade determina quantos cards o oponente exilará. Você pode escolher uma mágica instantânea ou feitiço entre eles e conjurá-la gratuitamente. Os outros cards vão para o fundo do grimório do oponente."
+  },
+  "Lotus Cobra": {
+    name: "Cobra de Lótus",
+    rules: "Aterrissagem — Sempre que um terreno entrar no campo de batalha sob seu controle, adicione uma mana de qualquer cor.",
+    howTo: "Toda vez que um terreno entra sob seu controle, você recebe uma mana de qualquer cor à sua escolha. Isso inclui terrenos jogados normalmente e terrenos colocados no campo de batalha por habilidades ou mágicas. A mana precisa ser usada antes do fim da etapa ou fase atual."
+  },
+  "Lt. Arex, Ever-Adapting": {
+    name: "Tenente Arex, Sempre Adaptável",
+    rules: "Atropelar.\nNovos mundos estranhos — O poder e a resistência de Lt. Arex são iguais ao número de terrenos com nomes diferentes que você controla.\nQuando Lt. Arex entrar no campo de batalha, compre três cards. Você pode colocar até três cards de terreno da sua mão no campo de batalha virados.",
+    howTo: "Arex cresce conforme você controla terrenos de nomes diferentes. Ao entrar, você compra três cards e pode colocar até três terrenos da mão diretamente no campo de batalha, todos virados. Esses terrenos podem aumentar seu poder e resistência imediatamente."
+  },
+  "M'Ress, Crew Coordinator": {
+    name: "M'Ress, Coordenadora da Tripulação",
+    rules: "Aterrissagem — Sempre que um terreno entrar no campo de batalha sob seu controle, crie duas fichas de criatura Oficial vermelhas 1/1.",
+    howTo: "Cada terreno que entra sob seu controle gera duas fichas de Oficial 1/1. Se você conseguir colocar vários terrenos no campo de batalha no mesmo turno, a habilidade será ativada para cada um deles."
+  },
+  "McCoy, Not a Bricklayer": {
+    name: "McCoy, Não um Pedreiro",
+    rules: "Sempre que McCoy ou outro Doutor que você controla entrar no campo de batalha, coloque um marcador +1/+1 em cada criatura que você controla.\nAs criaturas que você controla com marcadores recebem vínculo com a vida.",
+    howTo: "Quando McCoy ou outro Doutor entra, todas as suas criaturas recebem um marcador +1/+1. Além disso, qualquer criatura sua que tenha pelo menos um marcador passa a ter vínculo com a vida, fazendo você ganhar vida igual ao dano que ela causar."
+  },
+  "Pavel Chekov, First Posting": {
+    name: "Pavel Chekov, Primeira Designação",
+    rules: "Se você fosse comprar um card, em vez disso pode escolher terreno ou não terreno e revelar cards do topo do seu grimório até revelar um card do tipo escolhido. Coloque aquele card na sua mão e os demais cards revelados dessa maneira no fundo do grimório em ordem aleatória.",
+    howTo: "Sempre que for comprar um card, você pode substituir a compra por uma busca no topo do grimório. Escolha se quer encontrar um terreno ou uma carta que não seja terreno. Você revela cards até encontrar um do tipo escolhido e coloca esse card na mão. Os demais vão para o fundo do grimório."
+  },
+  "Planet Killer": {
+    name: "Destruidor de Planetas",
+    rules: "Voar, indestrutível.\nEsta criatura ataca em cada combate se puder.\nSempre que esta criatura causar dano de combate a um jogador, coloque nela um marcador +1/+1 para cada terreno que aquele jogador controla.",
+    howTo: "É uma criatura 9/9 que voa e não pode ser destruída. Ela precisa atacar em cada combate se for possível. Quando causa dano de combate a um jogador, recebe marcadores +1/+1 em quantidade igual aos terrenos daquele jogador."
+  },
+  "Sam Kirk, Xenoanthropologist": {
+    name: "Sam Kirk, Xenoantropólogo",
+    rules: "Sempre que um oponente conjurar uma mágica de criatura, investigue. (Crie uma ficha Pista. Ela é um artefato com ‘{2}, Sacrifique esta ficha: compre um card’.)",
+    howTo: "Toda vez que um oponente conjura uma criatura, você cria uma ficha Pista. Depois, pode pagar duas manas e sacrificá-la para comprar um card. A habilidade é ativada mesmo que a mágica de criatura seja posteriormente anulada."
+  },
+  "Satyr Wayfinder": {
+    name: "Desbravador Sátiro",
+    rules: "Quando Satyr Wayfinder entrar no campo de batalha, revele os quatro cards do topo do seu grimório. Você pode colocar um card de terreno dentre eles na sua mão. Coloque os demais no seu cemitério.",
+    howTo: "Ao entrar, você olha os quatro cards do topo. Se houver um terreno entre eles, pode colocá-lo na mão. Os outros cards vão para o cemitério, inclusive os terrenos que não escolher."
+  },
+  "Scute Swarm": {
+    name: "Enxame de Escútides",
+    rules: "Aterrissagem — Sempre que um terreno entrar no campo de batalha sob seu controle, crie uma ficha de criatura Inseto verde 1/1. Se você controlar seis ou mais terrenos, em vez disso crie uma ficha que seja uma cópia de Scute Swarm.",
+    howTo: "Antes de controlar seis terrenos, cada terreno que entrar cria um Inseto 1/1. Quando você tiver seis ou mais terrenos, cada nova entrada cria uma cópia de Scute Swarm. As cópias também têm aterrissagem, permitindo que o número de criaturas aumente rapidamente."
+  },
+  "Sun Titan": {
+    name: "Titã Solar",
+    rules: "Vigilância.\nQuando Sun Titan entrar no campo de batalha ou atacar, você pode devolver ao campo de batalha um card de permanente alvo com valor de mana igual ou inferior a 3 do seu cemitério.",
+    howTo: "Sun Titan pode atacar sem virar. Quando entra ou ataca, você pode recuperar do cemitério uma permanente de valor de mana 3 ou menos e colocá-la diretamente no campo de batalha. Isso pode recuperar criaturas, artefatos, encantamentos e terrenos."
+  },
+  "Syndicate Liquidators": {
+    name: "Liquidadores do Sindicato",
+    rules: "Atropelar.\nAterrissagem — Sempre que um terreno entrar no campo de batalha sob seu controle, coloque dois marcadores +1/+1 em uma criatura alvo que você controla.",
+    howTo: "A cada terreno que entra sob seu controle, você escolhe uma criatura sua e coloca dois marcadores +1/+1 nela. A habilidade pode fortalecer a própria criatura ou outra criatura que você queira transformar em uma ameaça maior."
+  },
+  "T'Pring, Never Parted": {
+    name: "T'Pring, Nunca Separados",
+    rules: "Kal-if-fee — Quando T'Pring entrar no campo de batalha, escolha outra criatura alvo que você controla e uma criatura alvo que um oponente controla. Você pode fazer com que as criaturas escolhidas briguem entre si. Sempre que uma criatura que brigou dessa maneira morrer neste turno, compre um card.",
+    howTo: "Ao entrar, você pode colocar uma criatura sua para brigar com uma criatura do oponente. Cada uma causa dano igual ao próprio poder à outra. Se uma ou ambas morrerem em consequência disso durante o turno, você compra um card para cada uma que morrer."
+  },
+  "The Guardian of Forever": {
+    name: "O Guardião da Eternidade",
+    rules: "Defensor.\n{4}, sacrifique outra criatura que não seja ficha: devolva este card ao campo de batalha sob o controle de seu dono no início da próxima etapa final.",
+    howTo: "O Guardião não pode atacar por ter defensor. Enquanto estiver no campo de batalha, você pode pagar quatro manas e sacrificar outra criatura que não seja ficha para fazê-lo voltar do cemitério no início da próxima etapa final. Isso permite reutilizar o Guardião e aproveitar novamente efeitos relacionados à sua entrada, caso existam."
+  },
+  "Tireless Tracker": {
+    name: "Rastreador Incansável",
+    rules: "Aterrissagem — Sempre que um terreno entrar no campo de batalha sob seu controle, investigue.\nSempre que você sacrificar uma Pista, coloque um marcador +1/+1 em Tireless Tracker.",
+    howTo: "Cada terreno que entra sob seu controle cria uma ficha Pista. Você pode pagar duas manas e sacrificar uma Pista para comprar um card. Sempre que fizer isso, Tracker também recebe um marcador +1/+1."
   }
 };
 
