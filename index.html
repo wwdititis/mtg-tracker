@@ -52,25 +52,43 @@ button,input{font:inherit}button{border:1px solid var(--line);background:var(--p
 .counter.drop-target{border:2px dashed var(--gold);transform:scale(1.015)}
 .counter-name{user-select:text;-webkit-user-select:text}
 
-/* Contadores de mana: 4 em uma única linha, cor conforme a mana */
-.mana-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.mana { --m-bg:#222;--m-border:#555;--m-text:#f3f3f3;--m-icon-bg:#555;--m-icon:#fff;background:var(--m-bg);border:1px solid var(--m-border);color:var(--m-text);border-radius:11px;padding:7px 4px;min-width:0;display:flex;flex-direction:row; align-items:center; justify-content: center; gap:18px}
-.mana-symbols {display:flex;justify-content:center}
-.mana-symbol {width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid #0006}
-.mana-symbols .mana-symbol+.mana-symbol{margin-left:-7px}
-.sym-W {background:#f8f3d6;color:#5b4f1e}.sym-U{background:#2f78c4;color:#eaf4ff}.sym-G{background:#2f8a4f;color:#e9fff0}
-.mana-symbol svg{width:20px;height:20px;fill:currentColor}
-.mana-num{font-size:23px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
-.mana-actions{display:flex;gap:4px}
-.mana-actions button{min-height:30px;min-width:28px;padding:2px 6px;background:#0003;border-color:var(--m-border);color:var(--m-text)}
+/* Contadores de mana: [−] ícone + número [+], cor conforme a mana */
+.mana-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.mana{--m-bg:#222;--m-border:#555;--m-text:#f3f3f3;background:var(--m-bg);border:1px solid var(--m-border);color:var(--m-text);border-radius:11px;padding:7px 5px;min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:3px}
+.mana-center{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0}
+.mana-symbols{display:flex;justify-content:center}
+.mana-symbol{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid #0006}
+.mana-symbols .mana-symbol+.mana-symbol{margin-left:-8px}
+.sym-W{background:#f8f3d6;color:#5b4f1e}.sym-U{background:#2f78c4;color:#eaf4ff}.sym-G{background:#2f8a4f;color:#e9fff0}.sym-C{background:#bdbdbd;color:#2a2a2a}
+.mana-symbol svg{width:14px;height:14px;fill:currentColor}
+.mana-num{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+.mana-btn{min-height:32px;min-width:26px;padding:0 4px;background:#0003;border-color:var(--m-border);color:var(--m-text)}
 .mana-W{--m-bg:#4d4a3a;--m-border:#c9c08f}
 .mana-G{--m-bg:#1f4a30;--m-border:#4f9c6a}
 .mana-U{--m-bg:#1d3d5f;--m-border:#4f8ac4}
+.mana-C{--m-bg:#3a3a3a;--m-border:#8c8c8c}
 .mana-WU{--m-border:#8fa6b8;background:linear-gradient(135deg,#4d4a3a,#1d3d5f)}
 .mana-UG{--m-border:#4f9ab0;background:linear-gradient(135deg,#1d3d5f,#1f4a30)}
-.mana-WUG{--m-border:#8fa6b8;grid-column:1/-1;flex-direction:row;justify-content:center;gap:18px;background:linear-gradient(135deg,#4d4a3a,#1d3d5f 50%,#1f4a30)}
 .mana-GW{--m-border:#8fae7a;background:linear-gradient(135deg,#1f4a30,#4d4a3a)}
-@media(max-width:380px){.mana{padding:6px 2px}.mana-actions button{min-width:25px;padding:2px 4px}.mana-symbol{width:26px;height:26px}.mana-num{font-size:20px}}
+.mana-WUG{--m-border:#8fa6b8;background:linear-gradient(135deg,#4d4a3a,#1d3d5f 50%,#1f4a30)}
+.mana-WUG .mana-symbol{width:18px;height:18px}
+.mana-WUG .mana-symbol svg{width:12px;height:12px}
+.mana-WUG .mana-symbols .mana-symbol+.mana-symbol{margin-left:-6px}
+.mana-total{background:#1b1b1b;border:1px solid #666;border-radius:11px;padding:7px 5px;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.mana-total-label{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.mana-total-num{font-size:26px;font-weight:850;font-variant-numeric:tabular-nums;line-height:1.1}
+@media(min-width:700px){
+  .mana{padding:7px 10px;gap:8px}
+  .mana-center{flex-direction:row;gap:12px}
+  .mana-symbol{width:30px;height:30px}
+  .mana-symbol svg{width:20px;height:20px}
+  .mana-symbols .mana-symbol+.mana-symbol{margin-left:-7px}
+  .mana-num{font-size:23px}
+  .mana-btn{min-height:34px;min-width:32px}
+  .mana-WUG .mana-symbol{width:26px;height:26px}
+  .mana-WUG .mana-symbol svg{width:16px;height:16px}
+  .mana-WUG .mana-symbols .mana-symbol+.mana-symbol{margin-left:-8px}
+}
 
 /* Seleção de jogador por radio buttons e janela de ajustes */
 .player-radios{display:flex;gap:6px;flex-wrap:wrap}
@@ -139,8 +157,11 @@ button,input{font:inherit}button{border:1px solid var(--line);background:var(--p
 #deckModal{align-items:center}
 /* Janela de tradução sobre a pesquisa de cartas */
 #translationModal{z-index:15;align-items:center;padding:16px}
-.translation-dialog{width:min(100%,560px);max-height:88vh;overflow-y:auto;text-align:left}
+.translation-dialog{position:relative;width:min(100%,560px);max-height:88vh;overflow:hidden;padding:0;display:flex;flex-direction:column;text-align:left}
+.translation-scroll{overflow-y:auto;padding:18px;min-height:0}
+.translation-close{position:absolute;top:10px;right:10px;z-index:3;width:38px;min-width:38px;height:38px;min-height:38px;padding:0;background:var(--panel2);border-radius:50%}
 .translation-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.translation-head{padding-right:46px}
 .translation-head h2{font-size:17px;margin:0}
 .translation-name{background:#171717;border:1px solid #414141;border-radius:12px;padding:12px;margin:10px 0}.translation-name p{margin:0;line-height:1.4;font-size:1.08rem}
 .translation-section{background:#171717;border:1px solid #414141;border-radius:12px;padding:12px;margin:10px 0}
@@ -206,14 +227,15 @@ button,input{font:inherit}button{border:1px solid var(--line);background:var(--p
   <div class="hint" id="deckCount"></div>
 </div></div>
 <div class="modal" id="translationModal" role="dialog" aria-modal="true" aria-labelledby="translationTitle">
-    <button class="ghost icon-btn" id="closeTranslation" aria-label="Fechar tradução">✕</button>
   <div class="dialog translation-dialog">
-    <div class="translation-head"><h2 id="translationTitle">Tradução da carta</h2></div>
-    <div class="translation-name"><p><strong><em id="translatedName"></em></strong></p></div>
-    <div class="translation-section"><h3>Descrição traduzida</h3><p id="translatedRules"></p></div>
-    <div class="translation-section"><h3>Como funciona</h3><p id="translatedHowTo"></p></div>
-    <p class="translation-note" id="translationNote"></p>
-    <div class="dialog-actions"><button class="primary" id="closeTranslationBottom">Fechar</button></div>
+    <button class="ghost icon-btn translation-close" id="closeTranslation" aria-label="Fechar tradução">✕</button>
+    <div class="translation-scroll">
+      <div class="translation-head"><h2 id="translationTitle">Tradução da carta</h2></div>
+      <div class="translation-name"><p><strong><em id="translatedName"></em></strong></p></div>
+      <div class="translation-section"><h3>Descrição traduzida</h3><p id="translatedRules"></p></div>
+      <div class="translation-section"><h3>Como funciona</h3><p id="translatedHowTo"></p></div>
+      <p class="translation-note" id="translationNote"></p>
+    </div>
   </div>
 </div>
 <div class="viewer" id="cardViewer" role="dialog" aria-label="Carta em tela cheia">
@@ -347,10 +369,11 @@ const PLAYER_THEMES = [
 const MANA_ICONS = {
   W: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M11 1h2v4h-2zM11 19h2v4h-2zM1 11h4v2H1zM19 11h4v2h-4zM4.2 5.6l1.4-1.4 2.8 2.8-1.4 1.4zM15.6 17l1.4-1.4 2.8 2.8-1.4 1.4zM4.2 18.4L7 15.6l1.4 1.4-2.8 2.8zM15.6 7L18.4 4.2l1.4 1.4L17 8.4z"/></svg>',
   U: '<svg viewBox="0 0 24 24"><path d="M12 2C12 2 5 10.5 5 15a7 7 0 0 0 14 0C19 10.5 12 2 12 2z"/></svg>',
-  G: '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><circle cx="7" cy="12" r="4"/><circle cx="17" cy="12" r="4"/><path d="M10.5 12h3v10h-3z"/></svg>'
+  G: '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><circle cx="7" cy="12" r="4"/><circle cx="17" cy="12" r="4"/><path d="M10.5 12h3v10h-3z"/></svg>',
+  C: '<svg viewBox="0 0 24 24"><path d="M12 2l7 10-7 10-7-10z"/></svg>'
 };
 
-// Contadores de mana fixos: 3 mono, 3 bicolores e 1 box larga com as três cores.
+// Contadores de mana fixos: 3 mono, 3 bicolores, 1 com as três cores e 1 incolor (o total fica ao lado).
 // "cls" define a cor do box; "colors" define os símbolos exibidos.
 const MANA_TYPES = [
   { id: "W",  cls: "W",  colors: ["W"],      label: "Mana branca" },
@@ -359,7 +382,8 @@ const MANA_TYPES = [
   { id: "WU", cls: "WU", colors: ["W", "U"], label: "Mana branca e azul" },
   { id: "UG", cls: "UG", colors: ["U", "G"], label: "Mana azul e verde" },
   { id: "GW", cls: "GW", colors: ["G", "W"], label: "Mana verde e branca" },
-  { id: "WUG", cls: "WUG", colors: ["W", "U", "G"], label: "Mana branca, azul e verde" }
+  { id: "WUG", cls: "WUG", colors: ["W", "U", "G"], label: "Mana branca, azul e verde" },
+  { id: "C",  cls: "C",  colors: ["C"],      label: "Mana incolor" }
 ];
 
 const createBaseCounters = () => [
@@ -650,19 +674,27 @@ function renderDoubleCounter(counter, playerIndex, counterIndex, listKey = "coun
     </div>`;
 }
 
-// Cria os 4 contadores de mana (fixos, sem remoção e sem reordenação).
+// Cria os contadores de mana (fixos, sem remoção e sem reordenação) e o total.
 function renderManaCounters(player, playerIndex) {
-  return MANA_TYPES.map(mana => `
+  const total = MANA_TYPES.reduce((sum, mana) => sum + (Number(player.mana?.[mana.id]) || 0), 0);
+
+  const counters = MANA_TYPES.map(mana => `
     <div class="mana mana-${mana.cls}">
-      <div class="mana-symbols" role="img" aria-label="${mana.label}">
-        ${mana.colors.map(color => `<span class="mana-symbol sym-${color}">${MANA_ICONS[color]}</span>`).join("")}
+      <button class="mana-btn" data-act="mana" data-p="${playerIndex}" data-m="${mana.id}" data-n="-1" aria-label="Diminuir ${mana.label}">−</button>
+      <div class="mana-center">
+        <div class="mana-symbols" role="img" aria-label="${mana.label}">
+          ${mana.colors.map(color => `<span class="mana-symbol sym-${color}">${MANA_ICONS[color]}</span>`).join("")}
+        </div>
+        <div class="mana-num" data-edit="mana" data-p="${playerIndex}" data-m="${mana.id}">${Number(player.mana?.[mana.id]) || 0}</div>
       </div>
-      <div class="mana-num" data-edit="mana" data-p="${playerIndex}" data-m="${mana.id}">${Number(player.mana?.[mana.id]) || 0}</div>
-      <div class="mana-actions">
-        <button data-act="mana" data-p="${playerIndex}" data-m="${mana.id}" data-n="-1" aria-label="Diminuir ${mana.label}">−</button>
-        <button data-act="mana" data-p="${playerIndex}" data-m="${mana.id}" data-n="1" aria-label="Aumentar ${mana.label}">+</button>
-      </div>
+      <button class="mana-btn" data-act="mana" data-p="${playerIndex}" data-m="${mana.id}" data-n="1" aria-label="Aumentar ${mana.label}">+</button>
     </div>`).join("");
+
+  return counters + `
+    <div class="mana-total" role="status" aria-label="Total de manas: ${total}">
+      <div class="mana-total-label">Total</div>
+      <div class="mana-total-num">${total}</div>
+    </div>`;
 }
 
 // ============================================================
@@ -1234,7 +1266,6 @@ $("#deckImg").addEventListener("error", event => {
 // Abre/fecha a janela de tradução sobre a pesquisa de cartas.
 $("#translateBtn").addEventListener("click", openTranslation);
 $("#closeTranslation").addEventListener("click", closeTranslation);
-$("#closeTranslationBottom").addEventListener("click", closeTranslation);
 $("#translationModal").addEventListener("click", event => {
   if (event.target.id === "translationModal") closeTranslation();
 });
